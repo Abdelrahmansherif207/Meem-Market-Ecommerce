@@ -16,7 +16,7 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body style={{ margin: 0, background: "#ffffff" }}>
+      <body style={{ margin: 0, background: "#fbfaf6" }}>
         <div
           style={{
             minHeight: "100dvh",
@@ -40,7 +40,7 @@ export default function GlobalError({
                 marginTop: "16px",
                 fontSize: "20px",
                 fontWeight: 700,
-                color: "#1c1a1a",
+                color: "#16231c",
               }}
             >
               Something went wrong
@@ -50,7 +50,7 @@ export default function GlobalError({
                 marginTop: "8px",
                 fontSize: "14px",
                 lineHeight: "1.5",
-                color: "#5c6b7d",
+                color: "#5b665f",
               }}
             >
               A critical error occurred. Please try again.
@@ -60,7 +60,7 @@ export default function GlobalError({
               style={{
                 marginTop: "24px",
                 borderRadius: "12px",
-                background: "#0e5aa7",
+                background: "#123f2e",
                 padding: "10px 24px",
                 fontSize: "14px",
                 fontWeight: 600,

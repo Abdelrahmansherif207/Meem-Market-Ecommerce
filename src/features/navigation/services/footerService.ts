@@ -4,7 +4,6 @@ import {
   DEFAULT_FOOTER_LOGO,
   DEFAULT_LOGO,
   DEFAULT_SOCIAL_LINKS,
-  DEFAULT_WHATSAPP_URL,
 } from "@/features/settings/constants";
 import { isLegacyBrandUrl } from "@/shared/utils/legacyBrand";
 import type { PaymentGatewaySettings } from "@/features/settings";
@@ -145,7 +144,7 @@ function getMockFooterData(lang: string): FooterData {
         id: 3,
         title: isAr ? "معلومات عنا" : "About Us",
         links: [
-          { id: 6, label: isAr ? "عن سوق ميم الكويت" : "About Meem Market Kuwait", slug: "/info/about" },
+          { id: 6, label: isAr ? "عن عالم المراكز" : "About World Centers", slug: "/info/about" },
           { id: 7, label: isAr ? "شركتنا" : "Our Company", slug: "/info/company" },
           { id: 8, label: isAr ? "المسؤولية المجتمعية" : "Community & Society", slug: "/info/community" },
           { id: 9, label: isAr ? "النشرة البريدية" : "Newsletter", slug: "/info/newsletter" },
@@ -178,11 +177,13 @@ function getMockFooterData(lang: string): FooterData {
     socialLinks: [],
     contactInfo: {
       stayInTouchText: isAr ? "ابق على تواصل معنا" : "Stay in touch with us",
-      whatsappUrl: DEFAULT_WHATSAPP_URL,
+      // Empty so `assembleFooterContent` derives the link from the
+      // backend/settings phone number instead of overriding it.
+      whatsappUrl: "",
       assistanceText: isAr ? "تحدث معنا للمساعدة" : "Have a question? We are here to help.",
       callUsText: isAr ? "اتصل بنا للمساعدة" : "Call us for assistance",
-      phoneNumber: "+965 2228 1130",
-      email: "info@meem.market",
+      phoneNumber: "0554665707",
+      email: "info@alamalmarakiz.com",
     },
     cookieSettingsLabel: isAr ? "إعدادات ملفات تعريف الارتباط" : "Cookie Settings",
   };

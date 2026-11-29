@@ -4,7 +4,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import { Link } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import type { InfoPage } from "../types";
-import { getInfoPageContent } from "../content/pageContent";
+import { getResolvedInfoPageContent } from "../services/infoContentService";
 
 interface InfoPageRendererProps {
   slug: string;
@@ -16,7 +16,7 @@ export default async function InfoPageRenderer({ slug, locale }: InfoPageRendere
   const tf = await getTranslations({ locale, namespace: "notFound" });
   let page: InfoPage | null;
   try {
-    page = getInfoPageContent(slug, locale);
+    page = await getResolvedInfoPageContent(slug, locale);
   } catch {
     page = null;
   }

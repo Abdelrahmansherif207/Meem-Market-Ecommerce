@@ -91,7 +91,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#123f2e",
 };
 
 export default async function RootLayout({
@@ -122,7 +122,7 @@ export default async function RootLayout({
   const siteName = settings.site_name;
 
   // Backend-driven currency: `options.currency` is the store's default
-  // display currency (KWD for the Kuwait project), while `base_currency_code`
+  // display currency (SAR for the Saudi project), while `base_currency_code`
   // is the catalog currency the API stores prices in. The currencies endpoint
   // owns the display metadata (symbol, decimals). The provider mounts both so
   // every `<Price>` renders the configured storefront currency — stale

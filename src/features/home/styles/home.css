@@ -1,7 +1,5 @@
 /*
- * Meem Riyadh — scoped design system for the Meem Market Riyadh homepage.
- * Tokens extracted from the Stitch design "Meem Market Riyadh Store Homepage"
- * (projects/6326555564353219150, screen 9c6a3dde1a984cfeb74a3c6a39bf0c78).
+ * World Centers — scoped design system for the storefront homepage.
  *
  * Every token remap lives exclusively inside `.home-theme`, which is applied
  * on the homepage `<main>` only. Because Tailwind v4 color utilities emit
@@ -10,42 +8,42 @@
  * changes appearance. Design-only colors use the `--home-*` namespace and
  * are consumed via arbitrary values (`bg-(--home-gold)`).
  *
- * Painted over the app (kept in sync with the app-wide Meem theme):
- *   primary   → #0e5aa7 (Meem blue CTAs/structure)
- *   discount  → #bc1e20 (Meem discount red)
- *   surface   → #f3f6fa (cool blue-tinted canvas)
- *   border    → #dfe7f0 (cool blue-gray hairline)
- *   accent    → #cf9e36 (Meem gold highlight)
- *   text-secondary/muted → cool blue-gray neutrals
+ * Painted over the app (kept in sync with the app-wide World Centers theme):
+ *   primary   → #123f2e (deep green CTAs/structure)
+ *   discount  → #bc1e20 (discount red)
+ *   surface   → #f4f1e9 (warm ivory canvas)
+ *   border    → #e3ded2 (warm neutral hairline)
+ *   accent    → #8a6b36 (bronze-gold highlight)
+ *   text-secondary/muted → warm neutral grays
  */
 
 .home-theme {
-  /* Meem design-only tokens (rose names retained for the legacy sections) */
-  --home-rose: #0e5aa7;
-  --home-rose-deep: #00387b;
-  --home-rose-tint: rgba(14, 90, 167, 0.08);
-  --home-gold: #cf9e36;
-  --home-vermilion: #0e5aa7;
+  /* World Centers design-only tokens (rose names retained for the legacy sections) */
+  --home-rose: #123f2e;
+  --home-rose-deep: #0b2a1e;
+  --home-rose-tint: rgba(18, 63, 46, 0.08);
+  --home-gold: #9f8352;
+  --home-vermilion: #123f2e;
   --home-jade: #237f52;
-  --home-canvas-deep: #eef3f9;
-  --home-stroke: #dfe7f0;
-  --home-ink: #0f1b2d;
-  --home-ink-muted: #5c6b7d;
-  --home-strike: #8b98a8;
+  --home-canvas-deep: #eae4d7;
+  --home-stroke: #e3ded2;
+  --home-ink: #16231c;
+  --home-ink-muted: #5b665f;
+  --home-strike: #8a948c;
 
   /* Scoped remap of the app's semantic tokens (homepage subtree only) */
-  --color-primary: #0e5aa7;
-  --color-primary-active: #0a4d91;
-  --color-primary-dark: #00387b;
-  --color-accent: #cf9e36;
+  --color-primary: #123f2e;
+  --color-primary-active: #0c2f22;
+  --color-primary-dark: #082018;
+  --color-accent: #8a6b36;
   --color-discount: #bc1e20;
-  --color-surface: #f3f6fa;
-  --color-background: #f3f6fa;
-  --color-border: #dfe7f0;
-  --color-border-light: #e8eef5;
-  --color-border-subtle: #eef3f9;
-  --color-text-secondary: #5c6b7d;
-  --color-text-muted: #8b98a8;
+  --color-surface: #f4f1e9;
+  --color-background: #f4f1e9;
+  --color-border: #e3ded2;
+  --color-border-light: #ede9df;
+  --color-border-subtle: #f2efe7;
+  --color-text-secondary: #5b665f;
+  --color-text-muted: #8a948c;
 
   /* UI copy: storefront family (custom when configured, IBM Plex otherwise) */
   font-family: var(--font-storefront);
@@ -85,7 +83,7 @@
 }
 
 .home-card:hover {
-  box-shadow: 0 12px 32px -8px rgba(15, 27, 45, 0.06);
+  box-shadow: 0 12px 32px -8px rgba(22, 35, 28, 0.06);
   transform: translateY(-2px);
 }
 
@@ -93,7 +91,7 @@
 .home-shadow-float {
   box-shadow:
     0 4px 16px 0 rgba(0, 0, 0, 0.04),
-    0 24px 48px -12px rgba(15, 27, 45, 0.12);
+    0 24px 48px -12px rgba(22, 35, 28, 0.12);
 }
 
 /* Level 3 frosted surface */
@@ -105,13 +103,13 @@
 
 /* Gold embellishment radiance */
 .home-gold-glow {
-  box-shadow: 0 2px 8px rgba(207, 158, 54, 0.25);
+  box-shadow: 0 2px 8px rgba(159, 131, 82, 0.25);
 }
 
 /* Brand-tinted flash-deal frame (L2) */
 .home-flash-frame {
   background: var(--home-rose-tint);
-  border: 1px solid rgba(14, 90, 167, 0.35);
+  border: 1px solid rgba(18, 63, 46, 0.35);
   border-radius: 0.75rem;
   padding: 1rem;
 }
@@ -122,7 +120,7 @@
   }
 }
 
-/* Circular ring for categories & brands (gold → canvas → blue sweep) */
+/* Circular ring for categories & brands (gold → canvas → green sweep) */
 .home-ring {
   padding: 3px;
   border-radius: 9999px;
@@ -172,7 +170,7 @@
   transition: box-shadow 0.25s ease, transform 0.25s ease;
 }
 .home-brand-tile:hover {
-  box-shadow: 0 12px 32px -8px rgba(15, 27, 45, 0.06);
+  box-shadow: 0 12px 32px -8px rgba(22, 35, 28, 0.06);
   transform: translateY(-2px);
 }
 

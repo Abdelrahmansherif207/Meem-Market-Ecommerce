@@ -1,5 +1,5 @@
 import InfoPageRenderer from "@/features/info/components/InfoPageRenderer";
-import { getInfoPageContent } from "@/features/info/content/pageContent";
+import { getResolvedInfoPageContent } from "@/features/info";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 
@@ -10,12 +10,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
 
-  const page = getInfoPageContent(slug, locale);
-  if (page) {
-    return {
-      title: page.title,
-      description: page.title,
-    };
+  try {
+    const page = await getResolvedInfoPageContent(slug, locale);
+    if (page) {
+      return {
+        title: page.title,
+        description: page.title,
+      };
+    }
+  } catch {
+    // fall back to generic metadata below
   }
 
   const t = await getTranslations({ locale, namespace: "meta.info" });

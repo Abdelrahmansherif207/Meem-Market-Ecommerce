@@ -5,7 +5,7 @@ import MeemPromotionVideo from "./MeemPromotionVideo";
 
 /** Temporary campaign hero: CMS sliders are disabled until the carousel returns. */
 const HERO_HREF = "/categories";
-const HERO_POSTER_SRC = "/meem-new.png";
+const HERO_POSTER_SRC = "/world-centers-icon.png";
 
 interface MeemHeroVideoSectionProps {
   locale: string;

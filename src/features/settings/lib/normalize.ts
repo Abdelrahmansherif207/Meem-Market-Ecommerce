@@ -107,9 +107,9 @@ export function cleanSettingsPhone(value: unknown): string {
 }
 
 /**
- * Derive a wa.me link from any phone display format. Local Kuwait numbers
- * (`2228 1130`), international `00` prefixes, and an accidental `0` after
- * the country code are normalized so the link always includes `965`.
+ * Derive a wa.me link from any phone display format. Saudi mobile numbers
+ * (`0554665707` / `554665707`), international `00` prefixes, and an accidental
+ * `0` after the country code are normalized so the link always includes `966`.
  */
 export function buildWhatsAppUrl(phone: string): string {
   let digits = phone.replace(/\D/g, "");
@@ -119,7 +119,7 @@ export function buildWhatsAppUrl(phone: string): string {
     digits = `${DEFAULT_COUNTRY_CODE}${digits.slice(DEFAULT_COUNTRY_CODE.length + 1)}`;
   } else if (digits.startsWith("0")) {
     digits = `${DEFAULT_COUNTRY_CODE}${digits.slice(1)}`;
-  } else if (!digits.startsWith(DEFAULT_COUNTRY_CODE) && digits.length === 8) {
+  } else if (!digits.startsWith(DEFAULT_COUNTRY_CODE) && digits.length === 9) {
     digits = `${DEFAULT_COUNTRY_CODE}${digits}`;
   }
   return `https://wa.me/${digits}`;
@@ -238,10 +238,10 @@ export function getLocaleSettingsDefaults(locale: string): LocaleSettingsDefault
  * - `site_desc`    → locale default
  * - `meta_desc`    → resolved `site_desc` → locale default
  * - `site_copy_right` → locale default
- * - `logo`         → `/meem-new.png`
- * - `footer_logo`  → raw `logo` → `/new-footer-logo.png`
- * - `favicon`      → `/new-footer-logo.png`
- * - contact/social → Meem Market Kuwait contact defaults; invalid URLs become `""`
+ * - `logo`         → `/world-centers-logo.png`
+ * - `footer_logo`  → raw `logo` → `/world-centers-logo.png`
+ * - `favicon`      → `/world-centers-icon.png`
+ * - contact/social → World Centers contact defaults; invalid URLs become `""`
  */
 export function normalizeSiteSettings(raw: unknown, locale: string): SiteSettings {
   const data: RawSiteSettings =

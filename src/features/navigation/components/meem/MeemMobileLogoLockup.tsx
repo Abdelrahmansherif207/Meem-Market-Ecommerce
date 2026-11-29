@@ -1,26 +1,26 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { DEFAULT_LOGO } from "@/features/settings/constants";
+import {
+  DEFAULT_COMPACT_LOGO,
+  DEFAULT_LOGO,
+} from "@/features/settings/constants";
 
 interface MeemMobileLogoLockupProps {
-  /** CMS/settings logo. When absent or the default stacked logo, the compact Meem lockup is used. */
+  /** CMS/settings logo. When absent or the default wordmark, the compact emblem is used. */
   src?: string | null;
   siteName?: string;
 }
 
 /**
- * Compact horizontal brand lockup for the mobile header: the emblem at the
- * same anchor and size as the sticky header, with the stacked MEEM MARKET RIYADH
- * wordmark beside it. Keeping the emblem anchored makes the scroll handoff
- * to the sticky header feel continuous.
+ * Compact brand lockup for the mobile header. The full horizontal World
+ * Centers logo is too wide for the search row, so the supplied emblem is used
+ * at the same anchor and size as the sticky header.
  */
 export default function MeemMobileLogoLockup({
   src,
   siteName,
 }: MeemMobileLogoLockupProps) {
-  const brandName = siteName || "Meem Market Kuwait";
-  // The settings default is the stacked logo, which is too tall for the
-  // search row; use the compact horizontal Meem logo in that case.
+  const brandName = siteName || "World Centers";
   return (
     <Link
       href="/"
@@ -38,12 +38,12 @@ export default function MeemMobileLogoLockup({
         />
       ) : (
         <Image
-          src="/meem-logo.png"
+          src={DEFAULT_COMPACT_LOGO}
           alt=""
-          width={550}
-          height={239}
+          width={256}
+          height={256}
           priority
-          className="h-9 w-auto max-w-[130px] object-contain"
+          className="h-10 w-10 object-contain"
         />
       )}
     </Link>

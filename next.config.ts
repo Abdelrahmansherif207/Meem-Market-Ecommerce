@@ -56,7 +56,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "mohammedtareq.me",
+        hostname: "almarakez.mohammedtareq.me",
       },
       {
         protocol: "http",

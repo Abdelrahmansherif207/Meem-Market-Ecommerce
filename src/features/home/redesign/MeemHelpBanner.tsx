@@ -3,7 +3,7 @@ import { TriangleAlert, Mail, Phone, MessageCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { getCachedSettings } from "@/features/settings/services/settingsService";
-import { DEFAULT_WHATSAPP_URL } from "@/features/settings/constants";
+import { buildWhatsAppUrl } from "@/features/settings/lib/normalize";
 
 function HelpOptionLink({ href, children }: { href: string; children: ReactNode }) {
   const className =
@@ -25,10 +25,9 @@ function HelpOptionLink({ href, children }: { href: string; children: ReactNode 
 }
 
 /**
- * Meem Market Kuwait "Do you need help?" banner — deep blue strip with the four
- * existing contact options. Email and phone come from the normalized site
- * settings; the delivery WhatsApp is a dedicated line (the settings API only
- * exposes one `phone` field).
+ * World Centers "Do you need help?" banner — deep green strip with the four
+ * existing contact options. Email, phone and WhatsApp all derive from the
+ * normalized site settings (the settings API only exposes one `phone` field).
  */
 export default async function MeemHelpBanner({ locale }: { locale: string }) {
   const t = await getTranslations("meemHome");
@@ -36,8 +35,7 @@ export default async function MeemHelpBanner({ locale }: { locale: string }) {
 
   const email = settings.email_support || settings.site_email;
   const phone = settings.phone;
-  // Delivery WhatsApp is a dedicated line, not the store mobile.
-  const whatsappUrl = DEFAULT_WHATSAPP_URL;
+  const whatsappUrl = buildWhatsAppUrl(phone);
 
   const options = [
     {

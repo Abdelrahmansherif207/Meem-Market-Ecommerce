@@ -8,7 +8,7 @@ import {
   sanitizeLegacyBrand,
   sanitizeLegacyCmsMedia,
 } from "@/shared/utils/legacyBrand";
-import type { PromotionVideo } from "@/features/settings";
+import { DEFAULT_LOGO, type PromotionVideo } from "@/features/settings";
 import { resolveLocalizedText } from "../utils";
 import MeemHeroVideoPlayer from "./MeemHeroVideoPlayer";
 import MeemPromotionVideo from "./MeemPromotionVideo";
@@ -80,7 +80,7 @@ export default async function MeemHeroSection({
   const cmsImageMobile = sanitizeLegacyCmsMedia(front?.image_mobile) || cmsImageDesktop;
   const poster = sanitizeLegacyCmsMedia(front?.poster) || cmsImageDesktop;
 
-  // Priority: CMS artwork → CMS video → settings promotion video → Meem panel.
+  // Priority: CMS artwork → CMS video → settings promotion video → brand panel.
   const renderImage = front?.media_type === "image" && Boolean(cmsImageDesktop);
   const renderCmsVideo = !renderImage && Boolean(cmsVideoDesktop);
   const renderPromotionVideo =
@@ -209,12 +209,12 @@ export default async function MeemHeroSection({
               {renderFallback ? (
                 <span className="mb-5 inline-flex items-center justify-center rounded-2xl bg-white/95 px-4 py-2.5 shadow-elev-2">
                   <Image
-                    src="/meem-new.png"
+                    src={DEFAULT_LOGO}
                     alt=""
                     width={516}
-                    height={335}
+                    height={88}
                     priority
-                    className="h-14 w-auto object-contain md:h-16"
+                    className="h-12 w-auto object-contain md:h-14"
                   />
                 </span>
               ) : null}

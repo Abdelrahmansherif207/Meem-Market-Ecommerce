@@ -97,9 +97,9 @@
     "metaDescription": "Shop the best products — electronics, fashion, home goods, and more."
   },
   "meemHeader": {
-    "announcement": "Fast delivery across Kuwait — order today, get it within hours",
-    "brandNameAr": "سوق ميم الكويت",
-    "brandNameEn": "MEEM MARKET KUWAIT",
+    "announcement": "Fast delivery across Saudi Arabia — order today, get it within hours",
+    "brandNameAr": "عالم المراكز",
+    "brandNameEn": "WORLD CENTERS",
     "searchPlaceholder": "What are you looking for ?",
     "deliverTo": "Deliver to",
     "profile": "Profile",
@@ -137,9 +137,9 @@
     "copyCode": "Copy coupon code",
     "copied": "Copied",
     "hero": {
-      "eyebrow": "Meem Market Kuwait",
+      "eyebrow": "World Centers",
       "title": "Everything you need, delivered",
-      "subtitle": "Same-day delivery on orders before 12 PM, or scheduled delivery across Kuwait.",
+      "subtitle": "Same-day delivery on orders before 12 PM, or scheduled delivery across Saudi Arabia.",
       "cta": "Shop now"
     },
     "carousel": {
@@ -177,7 +177,7 @@
   },
   "meemFooter": {
     "popularCategories": "Popular Categories",
-    "companyTitle": "Meem Market Kuwait",
+    "companyTitle": "World Centers",
     "profileTitle": "Profile",
     "stayConnected": "Stay connected",
     "followUs": "Follow us",

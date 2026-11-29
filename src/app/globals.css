@@ -5,17 +5,17 @@ button {
 }
 
 @theme {
-  /* Meem brand blue */
-  --color-primary: #0e5aa7;
-  --color-primary-active: #0a4d91;
-  --color-primary-dark: #00387b;
+  /* World Centers deep green */
+  --color-primary: #123f2e;
+  --color-primary-active: #0c2f22;
+  --color-primary-dark: #082018;
 
-  /* Secondary is an alias of the primary brand blue — no red brand accents */
-  --color-secondary: #0e5aa7;
-  --color-secondary-dark: #0a4d91;
+  /* Secondary is an alias of the primary brand green — no competing accents */
+  --color-secondary: #123f2e;
+  --color-secondary-dark: #0c2f22;
 
-  /* Meem gold accent */
-  --color-accent: #cf9e36;
+  /* World Centers bronze-gold accent (darkened for white-text contrast) */
+  --color-accent: #8a6b36;
   --color-success: #237f52;
   --color-success-surface: #edf6f0;
   --color-warning: #a3620a;
@@ -24,54 +24,54 @@ button {
   --color-error-surface: #fbeeed;
 
   --color-background: #ffffff;
-  /* Cool, blue-tinted surface for Meem cards and panels */
-  --color-surface: #f3f6fa;
+  /* Warm, ivory-tinted surface for World Centers cards and panels */
+  --color-surface: #f6f3ec;
 
-  --color-text-primary: #0f1b2d;
-  --color-text-secondary: #5c6b7d;
-  --color-text-muted: #8b98a8;
+  --color-text-primary: #16231c;
+  --color-text-secondary: #5b665f;
+  --color-text-muted: #8a948c;
 
-  /* Cool blue-gray borders to wrap around product cards */
-  --color-border: #dfe7f0;
-  --color-border-light: #e8eef5;
-  --color-border-subtle: #eef3f9;
+  /* Warm neutral borders to wrap around product cards */
+  --color-border: #e3ded2;
+  --color-border-light: #ede9df;
+  --color-border-subtle: #f2efe7;
   --color-discount: #bc1e20;
 
-  /* Nice One screen recreation tokens — mapped to Meem blue */
-  --color-ink: #0f1b2d;            /* screen dark */
-  --color-page-gray: #f7f9fc;      /* screen grayBg */
-  --color-line: #e8eef5;           /* screen border */
-  --color-neutral: #64748b;        /* screen muted */
-  --color-primary-tint: #eaf2fb;   /* screen light tint, primary-mapped */
-  --color-brand-badge: #0e5aa7;    /* screen badge, primary-mapped */
-  --color-violet-banner: #0e5aa7;  /* screen help banner, primary-mapped */
+  /* Nice One screen recreation tokens — mapped to World Centers green */
+  --color-ink: #16231c;            /* screen dark */
+  --color-page-gray: #faf8f3;      /* screen grayBg */
+  --color-line: #ede9df;           /* screen border */
+  --color-neutral: #64706a;        /* screen muted */
+  --color-primary-tint: #eaf1eb;   /* screen light tint, primary-mapped */
+  --color-brand-badge: #123f2e;    /* screen badge, primary-mapped */
+  --color-violet-banner: #123f2e;  /* screen help banner, primary-mapped */
 
   /* Nice One quantity stepper (cards / PDP): count ink + light pill surface.
      Values from the niceonesa.com DOM (count = rgb(55,46,76), pill = #f2f2f2). */
-  --color-qty-ink: #0f1b2d;
-  --color-qty-surface: #eef3f9;
+  --color-qty-ink: #16231c;
+  --color-qty-surface: #eae4d7;
 
-  /* Meem Market Riyadh supporting palette — cool blue-tinted surfaces. */
-  --color-meem-primary: #0e5aa7;
-  --color-meem-primary-active: #0a4d91;
-  --color-meem-deep: #00387b;
-  --color-meem-deepest: #002a5c;
-  --color-meem-ivory: #f7f9fc;
-  --color-meem-surface: #eef3f9;
-  --color-meem-surface-deep: #e4ecf5;
-  --color-meem-tint: #eaf2fb;
-  --color-meem-charcoal: #0f1b2d;
-  --color-meem-muted: #5c6b7d;
-  --color-meem-muted-soft: #8b98a8;
-  --color-meem-sky: #9db6d1;
-  --color-meem-sky-soft: #dbe7f3;
-  --color-meem-border: #dfe7f0;
-  --color-meem-border-soft: #e8eef5;
+  /* World Centers supporting palette — warm ivory and green-tinted surfaces. */
+  --color-meem-primary: #123f2e;
+  --color-meem-primary-active: #0c2f22;
+  --color-meem-deep: #0b2a1e;
+  --color-meem-deepest: #071c14;
+  --color-meem-ivory: #fbfaf6;
+  --color-meem-surface: #f4f1e9;
+  --color-meem-surface-deep: #eae4d7;
+  --color-meem-tint: #eef3ed;
+  --color-meem-charcoal: #16231c;
+  --color-meem-muted: #5b665f;
+  --color-meem-muted-soft: #8a948c;
+  --color-meem-sky: #a8b9ae;
+  --color-meem-sky-soft: #dce6df;
+  --color-meem-border: #e3ded2;
+  --color-meem-border-soft: #ede9df;
 
   /* Elevation scale — canonical shadows; prefer these over ad-hoc shadow values */
-  --shadow-elev-1: 0 1px 3px 0 rgba(15, 27, 45, 0.04), 0 1px 2px -1px rgba(15, 27, 45, 0.06);
-  --shadow-elev-2: 0 4px 12px -2px rgba(15, 27, 45, 0.08), 0 2px 4px -2px rgba(15, 27, 45, 0.05);
-  --shadow-elev-3: 0 12px 28px -6px rgba(15, 27, 45, 0.14), 0 4px 10px -6px rgba(15, 27, 45, 0.06);
+  --shadow-elev-1: 0 1px 3px 0 rgba(22, 35, 28, 0.04), 0 1px 2px -1px rgba(22, 35, 28, 0.06);
+  --shadow-elev-2: 0 4px 12px -2px rgba(22, 35, 28, 0.08), 0 2px 4px -2px rgba(22, 35, 28, 0.05);
+  --shadow-elev-3: 0 12px 28px -6px rgba(22, 35, 28, 0.14), 0 4px 10px -6px rgba(22, 35, 28, 0.06);
 
   /* Typography scale — replaces scattered text-[Npx] values */
   --text-2xs: 0.6875rem;   /* 11px — micro metadata, badge text */
@@ -145,25 +145,25 @@ button {
 }
 
 /*
- * Meem Market Riyadh homepage scope.
+ * World Centers homepage scope.
  *
  * Applied explicitly on the homepage shell (never via `body:has(...)`) so
  * only this page re-tones the shared Tailwind utilities. Primary/discount
- * stay the validated Meem blue/red; supporting surfaces and text use the
- * cool white/blue-gray palette.
+ * stay the validated World Centers green/red; supporting surfaces and text
+ * use the warm ivory/neutral palette.
  */
 .meem-surface {
-  --color-surface: #eef3f9;
-  --color-border: #dfe7f0;
-  --color-border-light: #e8eef5;
-  --color-border-subtle: #eef3f9;
-  --color-text-primary: #0f1b2d;
-  --color-text-secondary: #5c6b7d;
-  --color-text-muted: #8b98a8;
-  --color-accent: #cf9e36;
-  --color-primary-tint: #eaf2fb;
-  --color-page-gray: #f7f9fc;
-  --color-line: #e8eef5;
+  --color-surface: #f4f1e9;
+  --color-border: #e3ded2;
+  --color-border-light: #ede9df;
+  --color-border-subtle: #f2efe7;
+  --color-text-primary: #16231c;
+  --color-text-secondary: #5b665f;
+  --color-text-muted: #8a948c;
+  --color-accent: #8a6b36;
+  --color-primary-tint: #eaf1eb;
+  --color-page-gray: #faf8f3;
+  --color-line: #ede9df;
   color: var(--color-meem-charcoal);
 }
 
@@ -175,7 +175,7 @@ button {
  * Shipping-mode header wash.
  *
  * `ChannelThemeProvider` mirrors the persisted browsing channel onto
- * `<html data-channel>`. Scheduled (default `home`) paints a soft brand-blue
+ * `<html data-channel>`. Scheduled (default `home`) paints a soft brand-green
  * wash; NOW (`fast-shipping`) paints a soft gold wash. Strengths stay low so
  * the dark text, logo and white controls remain readable on both modes;
  * only the tint behind them changes.

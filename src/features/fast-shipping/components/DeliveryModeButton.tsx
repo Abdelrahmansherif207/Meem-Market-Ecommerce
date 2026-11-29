@@ -12,7 +12,7 @@ export type DeliveryModeButtonProps = {
     src: string;
     alt: string;
   };
-  /** Brand tone: scheduled = Meem blue, NOW = Meem gold. */
+  /** Brand tone: scheduled = brand green, NOW = brand gold. */
   tone?: DeliveryModeTone;
   selected?: boolean;
   /** Fast channel only: fee/ETA badge. */
@@ -26,7 +26,7 @@ export type DeliveryModeButtonProps = {
 
 /**
  * One segment of the delivery-mode toggle. Purely presentational: the parent
- * decides selected/disabled state and the Meem tone.
+ * decides selected/disabled state and the brand tone.
  */
 export function DeliveryModeButton({
   label,

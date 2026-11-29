@@ -13,7 +13,7 @@ interface MeemMobileHeaderProps {
 }
 
 /**
- * Mobile header: deep-blue announcement strip, then a compact logo + search
+ * Mobile header: deep-green announcement strip, then a compact logo + search
  * row and the action row (Categories pill + language/profile/bell/cart icons).
  * The categories pill opens the Nice One-style mega panel; primary
  * navigation stays in the bottom bar. The compact fixed header on scroll

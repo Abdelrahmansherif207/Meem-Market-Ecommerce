@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
 /**
- * Meem top announcement strip: deep Meem blue with cool ivory text,
+ * Top announcement strip: deep brand green with warm ivory text,
  * matching the footer bookend. Static copy (no API).
  */
 export default async function MeemAnnouncementBar() {

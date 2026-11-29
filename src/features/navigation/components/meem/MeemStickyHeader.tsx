@@ -5,7 +5,10 @@ import { ChevronDown, LayoutGrid } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/shared/utils/cn";
-import { DEFAULT_LOGO } from "@/features/settings/constants";
+import {
+  DEFAULT_COMPACT_LOGO,
+  DEFAULT_LOGO,
+} from "@/features/settings/constants";
 import { useScrollState } from "../../hooks/useScrollState";
 import MeemHeaderActions from "./MeemHeaderActions";
 import MeemSearchBar from "./MeemSearchBar";
@@ -29,7 +32,7 @@ export default function MeemStickyHeader({
   const t = useTranslations("meemHeader");
   const pathname = usePathname();
   const isVisible = useScrollState(STICKY_SCROLL_THRESHOLD);
-  const brandName = siteName || "Meem Market Kuwait";
+  const brandName = siteName || "World Centers";
   const hasCustomLogo = Boolean(settingsLogo && settingsLogo !== DEFAULT_LOGO);
 
   const categoriesActive = pathname.startsWith("/categories");
@@ -65,13 +68,13 @@ export default function MeemStickyHeader({
               />
             ) : (
               <Image
-                src="/meem-logo.png"
+                src={DEFAULT_COMPACT_LOGO}
                 alt=""
-                width={550}
-                height={239}
+                width={256}
+                height={256}
                 loading="eager"
-                sizes="130px"
-                className="h-8 w-auto max-w-[130px] object-contain transition-opacity duration-150 ease-out motion-reduce:transition-none lg:h-9"
+                sizes="36px"
+                className="h-8 w-8 object-contain transition-opacity duration-150 ease-out motion-reduce:transition-none lg:h-9 lg:w-9"
               />
             )}
           </Link>

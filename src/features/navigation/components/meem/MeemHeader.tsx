@@ -11,7 +11,7 @@ interface MeemHeaderProps {
 }
 
 /**
- * Site header: deep-blue announcement strip + cool ivory header with search
+ * Site header: deep-green announcement strip + warm ivory header with search
  * and category nav rows. Flat frame, no shadow. The compact fixed header that
  * appears on scroll lives in MeemStickyHeader.
  */

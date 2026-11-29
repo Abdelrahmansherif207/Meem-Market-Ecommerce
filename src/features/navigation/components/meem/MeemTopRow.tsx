@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import DeliveryModes from "@/features/fast-shipping/components/DeliveryModes";
+import { DEFAULT_LOGO } from "@/features/settings/constants";
 import MeemSearchBar from "./MeemSearchBar";
 
 interface MeemTopRowProps {
@@ -18,20 +19,20 @@ interface MeemTopRowProps {
  */
 export default function MeemTopRow({ settingsLogo, siteName }: MeemTopRowProps) {
   const t = useTranslations("meemHeader");
-  const brandName = siteName || "Meem Market Kuwait";
+  const brandName = siteName || "World Centers";
 
   return (
-    <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 pt-4 pb-0 lg:px-8">
+    <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 py-4 lg:px-8">
       <div className="flex w-full items-center gap-6">
         {/* Brand */}
         <Link href="/" className="flex shrink-0 items-center" aria-label={brandName}>
           <Image
-            src={settingsLogo || "/meem-logo.png"}
+            src={settingsLogo || DEFAULT_LOGO}
             alt={brandName}
-            width={300}
-            height={105}
+            width={212}
+            height={36}
             priority
-            className="h-[105px] w-auto max-w-[300px] object-contain"
+            className="h-9 w-auto max-w-[212px] object-contain"
           />
         </Link>
 
