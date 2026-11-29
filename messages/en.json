@@ -892,6 +892,7 @@
     "pickupRequired": "Please select a pickup location.",
     "pickupDesc": "Collect your order from a store",
     "deliveryDesc": "Delivered to your address",
+    "pickOnMap": "Pick on map",
     "pickupUnavailableForFast": "NOW delivery items can't be picked up.",
     "building": "Building / apartment (optional)",
     "addressDetails": "Address details (optional)",
