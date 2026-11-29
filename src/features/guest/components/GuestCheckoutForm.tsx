@@ -19,7 +19,9 @@ import {
   checkoutService,
   governorateService,
   isGatewayEligible,
+  matchGovernorateByName,
 } from "@/features/checkout";
+import { MapPickerModal, type PickedAddress } from "@/features/location";
 import type { PaymentGatewayOption } from "@/features/checkout";
 import { useServerCartStore } from "@/features/cart";
 import { PickupSelector } from "@/features/checkout/components/PickupSelector";
@@ -154,6 +156,7 @@ export function GuestCheckoutForm() {
   const [gatewaysLoading, setGatewaysLoading] = useState(true);
   const [gatewaysError, setGatewaysError] = useState(false);
   const [gateway, setGateway] = useState<string | null>(null);
+  const [mapOpen, setMapOpen] = useState(false);
 
   const hasFastItems = useMemo(
     () => (cart?.items ?? []).some((item) => item.shippingMethod === "fast"),
@@ -224,6 +227,28 @@ export function GuestCheckoutForm() {
       });
     },
     [],
+  );
+
+  /**
+   * Guests have no address book, so a map pick only autofills the delivery
+   * form: governorate (best name match), city, and street. Coordinates are
+   * not sent — the guest checkout contract has no lat/lng fields.
+   */
+  const handleMapPicked = useCallback(
+    (picked: PickedAddress) => {
+      const matched = matchGovernorateByName(
+        picked.city,
+        picked.state,
+        governorates,
+      );
+      if (matched) setField("governorate_id", matched.id);
+      if (picked.city.trim()) setField("city", picked.city.trim());
+      if (picked.streetAddress.trim()) {
+        setField("street", picked.streetAddress.trim());
+      }
+      setMapOpen(false);
+    },
+    [governorates, setField],
   );
 
   const loadCart = useCallback(async () => {
@@ -785,6 +810,16 @@ export function GuestCheckoutForm() {
             </div>
           ) : (
             <div className="space-y-4">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setMapOpen(true)}
+                className="w-full sm:w-auto"
+              >
+                <MapPin className="h-4 w-4" />
+                {t("pickOnMap")}
+              </Button>
               <FieldWrapper
                 label={tc("governorate")}
                 error={err("governorate_id")}
@@ -1099,6 +1134,12 @@ export function GuestCheckoutForm() {
           )}
         </div>
       </div>
+
+      <MapPickerModal
+        open={mapOpen}
+        onClose={() => setMapOpen(false)}
+        onConfirm={handleMapPicked}
+      />
     </form>
   );
 }
