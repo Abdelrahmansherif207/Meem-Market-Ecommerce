@@ -68,14 +68,7 @@ export default async function MeemFooter({ params }: MeemFooterProps) {
   const popularCategories =
     backendCategories.length > 0
       ? backendCategories
-      : [
-          { label: t("categories.electronics"), href: "/category/electronics" },
-          { label: t("categories.fashion"), href: "/category/fashion" },
-          { label: t("categories.beauty"), href: "/category/beauty" },
-          { label: t("categories.home"), href: "/category/home" },
-          { label: t("categories.grocery"), href: "/category/grocery" },
-          { label: t("categories.sports"), href: "/category/sports" },
-        ];
+      : [];
 
   const companyLinks = [
     { label: t("company.terms"), href: "/terms" },
