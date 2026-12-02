@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, useActionState } from "react";
+import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { useSearchParams } from "next/navigation";
 
-import { PatternTiles } from "./PatternTiles";
+import { cn } from "@/shared/utils/cn";
 import { AuthHeader } from "./AuthHeader";
 import { LoginForm } from "./LoginForm";
 import { RegisterForm } from "./RegisterForm";
@@ -167,26 +168,53 @@ export default function AuthGateway({ logo, siteName }: AuthGatewayProps) {
 
   const { error: feedbackError, success: feedbackSuccess } = getFeedbackMessage();
 
+  const formContent = (
+    <>
+      <AuthHeader isLogin={mode === "login"} logo={logo} siteName={siteName} />
+
+      {socialError ? (
+        <p className="mx-auto mt-3 max-w-md rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-600">
+          {socialError}
+        </p>
+      ) : null}
+
+      {renderForm()}
+
+      <AuthFeedback error={feedbackError} success={feedbackSuccess} />
+    </>
+  );
+
   return (
-    <section
-      dir={isRtl ? "rtl" : "ltr"}
-      className="relative isolate min-h-190 overflow-hidden rounded-3xl"
-    >
-      <PatternTiles />
+    <section className="relative isolate overflow-hidden rounded-3xl bg-white">
+      <div
+        aria-hidden="true"
+        className="relative h-44 overflow-hidden sm:h-56 lg:hidden"
+      >
+        <Image
+          src="/auth-bg.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={cn("object-cover object-[75%_30%]", isRtl && "-scale-x-100")}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent" />
+      </div>
 
-      <div className="relative z-10 flex min-h-190 items-center justify-center p-2">
-        <div className="w-full max-w-120 rounded-xl border border-border/80 bg-white/92 p-4 shadow-[0_16px_38px_rgba(0,74,151,0.15)] backdrop-blur-md sm:p-6">
-          <AuthHeader isLogin={mode === "login"} logo={logo} siteName={siteName} />
+      <div dir={isRtl ? "rtl" : "ltr"} className="grid lg:min-h-190 lg:grid-cols-2">
+        <div className="flex items-center justify-center px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
+          <div className="w-full max-w-[30rem]">{formContent}</div>
+        </div>
 
-          {socialError ? (
-            <p className="mx-auto mt-4 max-w-md rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600">
-              {socialError}
-            </p>
-          ) : null}
-
-          {renderForm()}
-
-          <AuthFeedback error={feedbackError} success={feedbackSuccess} />
+        <div aria-hidden="true" className="relative hidden overflow-hidden lg:block">
+          <Image
+            src="/auth-bg.png"
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className={cn("object-cover object-right", isRtl && "-scale-x-100")}
+          />
         </div>
       </div>
     </section>
