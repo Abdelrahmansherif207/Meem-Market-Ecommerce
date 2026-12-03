@@ -43,7 +43,7 @@ ad-hoc `shadow-*` values on Catch surfaces.
 
 | Nice One | Value | Our mapping |
 |---|---|---|
-| Desktop font | `font-niceone` custom family; weights 400/500/700 utilities | Not copied (proprietary files). **IBM Plex Sans Arabic** — the same family Nice One serves via Google Fonts (`css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500`) — already wired as `--font-ibm-arabic` in `[locale]/layout.tsx` |
+| Desktop font | `font-niceone` custom family; weights 400/500/700 utilities | Not copied (proprietary files). **El Messiri** (headings, 600/700) and **Tajawal** (body/UI, 400/500/700) are loaded via `next/font/google` and wired as `--font-el-messiri` / `--font-tajawal` in `[locale]/layout.tsx` |
 | Section title | `font-niceone-medium text-lg` (18px / weight 500) | `text-lg` + `font-medium` |
 | "View all" link | `text-sm underline` | `text-sm underline` |
 | Footnote | `text-[#222] text-xs`, muted `text-[#ababab] text-xs` | `text-xs`, `text-text-muted` |

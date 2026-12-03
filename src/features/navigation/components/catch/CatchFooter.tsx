@@ -91,7 +91,7 @@ export default async function CatchFooter({ params }: CatchFooterProps) {
         {/* Stay connected */}
         {hasSocialLinks && (
           <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold tracking-tight text-catch-charcoal">
+            <h3 className="text-sm font-bold tracking-tight text-catch-charcoal">
               {t("stayConnected")}
             </h3>
             <div className="flex items-center justify-center space-x-2.5 rtl:space-x-reverse">
@@ -114,7 +114,7 @@ export default async function CatchFooter({ params }: CatchFooterProps) {
         {/* Download apps */}
         {hasAppLinks && (
           <div className="space-y-2.5">
-            <h3 className="text-xs font-extrabold tracking-tight text-catch-charcoal">
+            <h3 className="text-sm font-bold tracking-tight text-catch-charcoal">
               {t("downloadApps")}
             </h3>
             <div className="flex items-center justify-center gap-2.5">
@@ -127,9 +127,9 @@ export default async function CatchFooter({ params }: CatchFooterProps) {
                 >
                   <span className="flex items-center gap-2 rounded-lg bg-catch-charcoal px-3 py-1.5 text-white">
                     <FaGooglePlay className="h-4 w-4" />
-                    <span className="text-[9px] leading-tight">
+                    <span className="text-2xs leading-tight">
                       <span className="block">{t("apps.getTag")}</span>
-                      <span className="block text-[11px] font-bold">{t("apps.googlePlay")}</span>
+                      <span className="block text-xs font-bold">{t("apps.googlePlay")}</span>
                     </span>
                   </span>
                 </a>
@@ -143,9 +143,9 @@ export default async function CatchFooter({ params }: CatchFooterProps) {
                 >
                   <span className="flex items-center gap-2 rounded-lg bg-catch-charcoal px-3 py-1.5 text-white">
                     <FaApple className="h-4 w-4" />
-                    <span className="text-[9px] leading-tight">
+                    <span className="text-2xs leading-tight">
                       <span className="block">{t("apps.downloadOn")}</span>
-                      <span className="block text-[11px] font-bold">{t("apps.appStore")}</span>
+                      <span className="block text-xs font-bold">{t("apps.appStore")}</span>
                     </span>
                   </span>
                 </a>
@@ -159,7 +159,7 @@ export default async function CatchFooter({ params }: CatchFooterProps) {
           {PAYMENT_BADGES.map((badge) => (
             <span
               key={badge.label}
-              className={`rounded border px-2 py-1 text-[10px] font-bold ${badge.className}`}
+              className={`rounded border px-2 py-1 text-2xs font-bold ${badge.className}`}
             >
               {badge.label}
             </span>
@@ -172,10 +172,10 @@ export default async function CatchFooter({ params }: CatchFooterProps) {
           {/* Column 1: Popular Categories */}
           {hasCategories && (
             <div className="space-y-3">
-              <h4 className="text-xs font-bold tracking-wider text-catch-charcoal">
+              <h4 className="text-sm font-bold tracking-wider text-catch-charcoal">
                 {t("popularCategories")}
               </h4>
-              <div className="flex flex-wrap gap-x-3 gap-y-2 text-xs text-catch-muted">
+              <div className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-catch-muted">
                 {categories.map((category) => (
                   <Link
                     key={category.id}
@@ -194,7 +194,7 @@ export default async function CatchFooter({ params }: CatchFooterProps) {
             <h4 className="text-xs font-bold tracking-wider text-catch-charcoal">
               {siteName || t("companyTitle")}
             </h4>
-            <ul className="space-y-2 text-xs text-catch-muted">
+            <ul className="space-y-2 text-sm text-catch-muted">
               {companyLinks.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className="transition-colors hover:text-catch-primary">
@@ -210,7 +210,7 @@ export default async function CatchFooter({ params }: CatchFooterProps) {
             <h4 className="text-xs font-bold tracking-wider text-catch-charcoal">
               {t("profileTitle")}
             </h4>
-            <ul className="space-y-2 text-xs text-catch-muted">
+            <ul className="space-y-2 text-sm text-catch-muted">
               {profileLinks.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href} className="transition-colors hover:text-catch-primary">
@@ -224,7 +224,7 @@ export default async function CatchFooter({ params }: CatchFooterProps) {
           {/* Column 4: Stay connected */}
           {hasSocialLinks && (
             <div className="space-y-3">
-              <h4 className="text-xs font-bold tracking-wider text-catch-charcoal">
+              <h4 className="text-sm font-bold tracking-wider text-catch-charcoal">
                 {t("stayConnected")}
               </h4>
               <div className="grid w-fit grid-cols-4 gap-2">
@@ -247,7 +247,7 @@ export default async function CatchFooter({ params }: CatchFooterProps) {
           {/* Column 5: Download apps */}
           {hasAppLinks && (
             <div className="space-y-3">
-              <h4 className="text-xs font-bold tracking-wider text-catch-charcoal">
+              <h4 className="text-sm font-bold tracking-wider text-catch-charcoal">
                 {t("downloadApps")}
               </h4>
               <div className="space-y-2">
@@ -260,9 +260,9 @@ export default async function CatchFooter({ params }: CatchFooterProps) {
                   >
                     <span className="flex w-36 items-center gap-2 rounded-lg bg-catch-charcoal px-3 py-1.5 text-white">
                       <FaGooglePlay className="h-5 w-5" />
-                      <span className="text-[9px] leading-tight">
+                      <span className="text-2xs leading-tight">
                         <span className="block">{t("apps.getTag")}</span>
-                        <span className="block text-[11px] font-bold">{t("apps.googlePlay")}</span>
+                        <span className="block text-xs font-bold">{t("apps.googlePlay")}</span>
                       </span>
                     </span>
                   </a>
@@ -276,9 +276,9 @@ export default async function CatchFooter({ params }: CatchFooterProps) {
                   >
                     <span className="flex w-36 items-center gap-2 rounded-lg bg-catch-charcoal px-3 py-1.5 text-white">
                       <FaApple className="h-5 w-5" />
-                      <span className="text-[9px] leading-tight">
+                      <span className="text-2xs leading-tight">
                         <span className="block">{t("apps.downloadOn")}</span>
-                        <span className="block text-[11px] font-bold">{t("apps.appStore")}</span>
+                        <span className="block text-xs font-bold">{t("apps.appStore")}</span>
                       </span>
                     </span>
                   </a>

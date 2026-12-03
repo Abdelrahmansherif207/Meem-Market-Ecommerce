@@ -278,7 +278,7 @@ function ApplyCard({
         <button
           type="button"
           onClick={() => onCopy(coupon)}
-          className="inline-flex items-center gap-1 text-[11px] text-primary transition-colors hover:text-primary-dark"
+          className="inline-flex items-center gap-1 text-xs text-primary transition-colors hover:text-primary-dark"
         >
           {copied ? (
             <>
@@ -293,13 +293,13 @@ function ApplyCard({
         <button
           type="button"
           onClick={() => onApply(coupon)}
-          className="rounded-lg bg-primary px-3 py-1 text-[11px] font-bold text-white transition-colors hover:bg-primary-dark"
+          className="rounded-lg bg-primary px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-primary-dark"
         >
           {t("apply")}
         </button>
       </div>
       {expiry && (
-        <p className="truncate text-[11px] text-text-secondary">
+        <p className="truncate text-xs text-text-secondary">
           {t("expiresSoon", { date: expiry.date })}
         </p>
       )}
@@ -368,7 +368,7 @@ function ClaimCard({
 
       {claimed ? (
         <div className="flex flex-col gap-1.5">
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-0.5 text-[11px] font-bold text-success">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-0.5 text-xs font-bold text-success">
             <CheckCircle2 className="h-3 w-3" />
             {t("claimed")}
           </span>
@@ -380,7 +380,7 @@ function ClaimCard({
               <button
                 type="button"
                 onClick={() => onCopyClaimed(coupon.id, claimableCode)}
-                className="inline-flex items-center gap-1 text-[11px] text-primary transition-colors hover:text-primary-dark"
+                className="inline-flex items-center gap-1 text-xs text-primary transition-colors hover:text-primary-dark"
               >
                 {copied ? (
                   <>
@@ -396,7 +396,7 @@ function ClaimCard({
                 type="button"
                 disabled={applying}
                 onClick={() => onApplyClaimed(coupon, claimableCode)}
-                className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1 text-[11px] font-bold text-white transition-colors hover:bg-primary-dark disabled:opacity-60"
+                className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-primary-dark disabled:opacity-60"
               >
                 {applying ? (
                   <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/40 border-t-white" />
@@ -406,7 +406,7 @@ function ClaimCard({
             </div>
           )}
           {isApplied && (
-            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-0.5 text-[11px] font-bold text-success">
+            <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-0.5 text-xs font-bold text-success">
               <CheckCircle2 className="h-3 w-3" />
               {t("applied")}
             </span>
@@ -417,7 +417,7 @@ function ClaimCard({
           type="button"
           disabled={claiming}
           onClick={() => onClaim(coupon)}
-          className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-primary px-3 py-1 text-[11px] font-bold text-white transition-colors hover:bg-primary-dark disabled:opacity-60"
+          className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-primary px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-primary-dark disabled:opacity-60"
         >
           {claiming ? (
             <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/40 border-t-white" />
@@ -428,13 +428,13 @@ function ClaimCard({
         </button>
       )}
       {claimError && (
-        <p className="text-[11px] text-error">{claimError}</p>
+        <p className="text-xs text-error">{claimError}</p>
       )}
       {applyErrorId === coupon.id && applyErrorMessage && (
-        <p className="text-[11px] text-error">{applyErrorMessage}</p>
+        <p className="text-xs text-error">{applyErrorMessage}</p>
       )}
       {coupon.expires_at && (
-        <p className="truncate text-[11px] text-text-secondary">
+        <p className="truncate text-xs text-text-secondary">
           {t("expiresSoon", { date: coupon.expires_at })}
         </p>
       )}

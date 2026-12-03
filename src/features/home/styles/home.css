@@ -47,14 +47,14 @@
   --color-text-secondary: #73716e;
   --color-text-muted: #9e9c98;
 
-  /* UI copy: IBM Plex Sans Arabic (Arabic + Latin) */
-  font-family: var(--font-ibm-arabic), "IBM Plex Sans Arabic", sans-serif;
+  /* UI copy: Tajawal (Arabic + Latin) */
+  font-family: var(--font-family-body);
 }
 
-/* Editorial serif headline — Bodoni Moda for Latin, Plex Arabic fallback */
+/* Editorial display headline — El Messiri for both Arabic and Latin */
 .home-display {
-  font-family: var(--font-bodoni), var(--font-ibm-arabic), "IBM Plex Sans Arabic", serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-family-heading);
+  letter-spacing: normal;
 }
 
 /* 1440px editorial container. The page lives inside the app layout's

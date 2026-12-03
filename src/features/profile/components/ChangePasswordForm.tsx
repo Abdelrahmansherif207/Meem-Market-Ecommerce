@@ -19,7 +19,7 @@ export function ChangePasswordForm() {
   const [success, setSuccess] = useState(false);
 
   const inputClass =
-    "w-full rounded-xl border-2 border-border bg-white px-4 py-3 pr-11 text-sm text-text-primary outline-none transition-colors placeholder:text-text-secondary/50 focus:border-primary";
+    "w-full rounded-xl border-2 border-border bg-white px-4 py-3 pr-11 text-base text-text-primary outline-none transition-colors placeholder:text-text-secondary/50 focus:border-primary";
   const labelClass = "text-sm font-semibold text-text-primary";
 
   const handleSubmit = async (e: React.FormEvent) => {

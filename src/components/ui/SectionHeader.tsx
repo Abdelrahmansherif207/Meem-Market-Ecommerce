@@ -31,7 +31,7 @@ export function SectionHeader({
     (actionLabel && actionHref ? (
       <Link
         href={actionHref}
-        className="whitespace-nowrap text-xs font-semibold text-catch-muted underline decoration-catch-rose decoration-2 underline-offset-4 transition-colors hover:text-primary"
+        className="whitespace-nowrap text-sm font-semibold text-catch-muted underline decoration-catch-rose decoration-2 underline-offset-4 transition-colors hover:text-primary"
       >
         {actionLabel}
       </Link>
@@ -41,12 +41,12 @@ export function SectionHeader({
     <div className={cn("flex items-end justify-between gap-4", className)}>
       <div className="min-w-0">
         {title ? (
-          <h2 className="text-lg font-bold tracking-tight text-catch-charcoal sm:text-xl">
+          <h2 className="text-xl font-bold text-catch-charcoal sm:text-2xl">
             {title}
           </h2>
         ) : null}
         {subtitle ? (
-          <p className="mt-1 text-xs text-catch-muted">{subtitle}</p>
+          <p className="mt-1 text-sm text-catch-muted">{subtitle}</p>
         ) : null}
       </div>
       {actionNode ? (

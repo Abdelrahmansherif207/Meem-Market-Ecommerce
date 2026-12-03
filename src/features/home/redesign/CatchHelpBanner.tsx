@@ -63,10 +63,10 @@ export default async function CatchHelpBanner({ locale }: { locale: string }) {
     <section className="mx-3 mt-12 sm:mx-4 lg:mx-8 lg:mt-16">
       <div className="mx-auto max-w-[1440px] rounded-2xl bg-catch-berry p-5 text-white shadow-elev-2 sm:p-6 lg:p-8">
         <div>
-          <h3 className="text-sm font-extrabold tracking-tight lg:text-base">
+          <h3 className="text-base font-extrabold tracking-tight lg:text-lg">
             {t("help.title")}
           </h3>
-          <p className="mt-1 text-[10px] text-white/75 lg:text-xs">
+          <p className="mt-1 text-xs text-white/75 lg:text-sm">
             {t("help.subtitle")}
           </p>
         </div>
@@ -77,10 +77,10 @@ export default async function CatchHelpBanner({ locale }: { locale: string }) {
                 <opt.icon className="h-5 w-5 text-catch-rose-soft" />
               </span>
               <span className="min-w-0">
-                <span className="block text-[10px] text-white/70 lg:text-xs">
+                <span className="block text-xs text-white/70 lg:text-sm">
                   {opt.label}
                 </span>
-                <span className="block truncate text-xs font-semibold">
+                <span className="block truncate text-sm font-semibold">
                   {opt.value}
                 </span>
               </span>

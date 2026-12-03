@@ -53,7 +53,7 @@ export function DeliveryStep({
       {flowError && (
         <div
           role="status"
-          className="rounded-xl border-2 border-border bg-surface px-4 py-3 text-sm text-text-secondary"
+          className="rounded-xl border-2 border-border bg-surface px-4 py-3 text-base text-text-secondary"
         >
           {t("flowInputs.loadError")}
         </div>
@@ -67,7 +67,7 @@ export function DeliveryStep({
             <button
               type="button"
               onClick={() => onFulfillmentChange("delivery")}
-              className={`flex-1 flex items-center justify-center gap-2 rounded-xl border-2 p-4 text-sm font-semibold transition-colors ${
+              className={`flex-1 flex items-center justify-center gap-2 rounded-xl border-2 p-4 text-base font-semibold transition-colors ${
                 form.fulfillment_type === "delivery"
                   ? "border-primary bg-primary/5 text-primary"
                   : "border-border text-text-secondary hover:border-primary/50"
@@ -79,7 +79,7 @@ export function DeliveryStep({
             <button
               type="button"
               onClick={() => onFulfillmentChange("pickup")}
-              className={`flex-1 flex items-center justify-center gap-2 rounded-xl border-2 p-4 text-sm font-semibold transition-colors ${
+              className={`flex-1 flex items-center justify-center gap-2 rounded-xl border-2 p-4 text-base font-semibold transition-colors ${
                 form.fulfillment_type === "pickup"
                   ? "border-primary bg-primary/5 text-primary"
                   : "border-border text-text-secondary hover:border-primary/50"
@@ -93,7 +93,7 @@ export function DeliveryStep({
 
         {(form.fulfillment_type === "delivery" || isFast) && (
           <div className={isFast ? "space-y-4" : "border-t border-border pt-4 space-y-4"}>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-text-secondary">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-text-secondary">
               {isFast ? t("fastDelivery") : t("addressTitle")}
             </h3>
 
@@ -216,7 +216,7 @@ export function DeliveryStep({
             <button
               type="button"
               onClick={controller.openMapModal}
-              className="flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border px-4 py-3 text-sm font-semibold text-primary transition-all hover:border-primary hover:bg-primary/5"
+              className="flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border px-4 py-3 text-base font-semibold text-primary transition-all hover:border-primary hover:bg-primary/5"
             >
               <MapPin className="size-4" aria-hidden="true" />
               {t("pickOnMap")}

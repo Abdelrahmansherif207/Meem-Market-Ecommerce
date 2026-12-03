@@ -60,7 +60,7 @@ export function NotificationItemRow({
         <p className="mt-0.5 text-xs leading-relaxed text-text-secondary">
           {notification.message}
         </p>
-        <p className="mt-1.5 text-[11px] text-text-secondary/70">
+        <p className="mt-1.5 text-xs text-text-secondary/70">
           {timeAgo(notification.createdAt, locale)}
         </p>
       </div>

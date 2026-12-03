@@ -82,7 +82,7 @@ export function InvoiceDetailModal({ invoice, open, onClose }: InvoiceDetailModa
                   {new Date(detail.generated_at).toLocaleDateString()}
                 </p>
               </div>
-              <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full capitalize ${
+              <span className={`text-xs font-semibold px-2.5 py-1 rounded-full capitalize ${
                 detail.status === "ready" ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"
               }`}>
                 {t(`status.${detail.status}`, { defaultValue: detail.status })}

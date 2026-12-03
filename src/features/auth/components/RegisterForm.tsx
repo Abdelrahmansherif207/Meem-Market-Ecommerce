@@ -22,7 +22,7 @@ interface RegisterFormProps {
 
 function inputClass(error?: string) {
   return (
-    "w-full rounded-xl border bg-background pl-10 pr-4 py-2.5 text-sm text-text-primary outline-none transition focus:border-primary " +
+    "w-full rounded-xl border bg-background pl-10 pr-4 py-2.5 text-base text-text-primary outline-none transition focus:border-primary " +
     (error ? "border-error" : "border-border")
   );
 }
@@ -154,7 +154,7 @@ export function RegisterForm({
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-70"
+        className="w-full rounded-xl bg-primary px-4 py-2.5 text-base font-semibold text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-70"
       >
         {pending ? t("creatingAccount") : t("signUp")}
       </button>

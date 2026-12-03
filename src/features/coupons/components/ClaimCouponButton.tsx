@@ -42,7 +42,7 @@ export function ClaimCouponButton({ claimed, claiming, onClaim, error }: ClaimCo
         {claiming ? <span className="h-3 w-3 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : null}
         {t("claim")}
       </button>
-      {error && <span className="text-[11px] text-error">{error}</span>}
+      {error && <span className="text-xs text-error">{error}</span>}
     </span>
   );
 }

@@ -110,7 +110,7 @@ export function CartSection({
       </Button>
 
       {!checkoutEnabled && (
-        <p className="text-center text-[11px] text-text-secondary">
+        <p className="text-center text-xs text-text-secondary">
           {t("minimumOrder", { amount: minimumText })}
         </p>
       )}

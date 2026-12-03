@@ -45,7 +45,7 @@ export function PasswordInput({
           defaultValue={defaultValue}
           onChange={onChange}
           className={
-            "w-full rounded-xl border bg-background ps-4 pe-10 py-2.5 text-sm text-text-primary outline-none transition focus:border-primary " +
+            "w-full rounded-xl border bg-background ps-4 pe-10 py-2.5 text-base text-text-primary outline-none transition focus:border-primary " +
             (error ? "border-error" : "border-border")
           }
         />

@@ -49,7 +49,7 @@ export function PickupSelector({ onSelect }: PickupSelectorProps) {
       <div className="rounded-2xl border-2 border-border bg-white p-5 space-y-3">
         <div className="flex items-center gap-2">
           <div className="h-1 w-6 rounded-full bg-primary" />
-          <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">
+          <h3 className="text-base font-bold uppercase tracking-wider text-text-primary">
             {t("selectPickupLocation")}
           </h3>
         </div>
@@ -72,7 +72,7 @@ export function PickupSelector({ onSelect }: PickupSelectorProps) {
       <div className="rounded-2xl border-2 border-border bg-white p-5">
         <div className="flex items-center gap-2 mb-3">
           <div className="h-1 w-6 rounded-full bg-primary" />
-          <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">
+          <h3 className="text-base font-bold uppercase tracking-wider text-text-primary">
             {t("selectPickupLocation")}
           </h3>
         </div>
@@ -113,8 +113,8 @@ export function PickupSelector({ onSelect }: PickupSelectorProps) {
             <div className="flex items-start gap-3 flex-1 min-w-0">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-text-secondary" />
               <div>
-                <span className="text-sm font-medium text-text-primary">{loc.store_name}</span>
-                <p className="mt-0.5 text-xs text-text-secondary">{loc.address}</p>
+                <span className="text-base font-medium text-text-primary">{loc.store_name}</span>
+                <p className="mt-0.5 text-sm text-text-secondary">{loc.address}</p>
               </div>
             </div>
           </label>

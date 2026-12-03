@@ -61,7 +61,7 @@ export default function CatchCategoriesPanel({
                   <Link
                     href={`/category/${category?.slug}`}
                     onClick={onClose}
-                    className="flex items-center gap-1 text-[13px] font-bold text-catch-charcoal transition-colors hover:text-primary"
+                    className="flex items-center gap-1 text-sm font-bold text-catch-charcoal transition-colors hover:text-primary"
                   >
                     {t("allProducts")}
                     <ChevronRight className="h-3 w-3 text-catch-muted-soft rtl:rotate-180" />
@@ -73,7 +73,7 @@ export default function CatchCategoriesPanel({
                     <Link
                       href={`/category/${group.slug}`}
                       onClick={onClose}
-                      className="flex items-center gap-1 text-[13px] font-bold text-catch-charcoal transition-colors hover:text-primary"
+                      className="flex items-center gap-1 text-sm font-bold text-catch-charcoal transition-colors hover:text-primary"
                     >
                       {group.name}
                       <ChevronRight className="h-3 w-3 text-catch-muted-soft rtl:rotate-180" />
@@ -85,7 +85,7 @@ export default function CatchCategoriesPanel({
                             <Link
                               href={`/category/${child.slug}`}
                               onClick={onClose}
-                              className="text-[13px] text-catch-muted transition-colors hover:text-primary"
+                              className="text-sm text-catch-muted transition-colors hover:text-primary"
                             >
                               {child.name}
                             </Link>
@@ -123,7 +123,7 @@ export default function CatchCategoriesPanel({
                     type="button"
                     onClick={() => onSelectCategory?.(cat)}
                     className={cn(
-                      "flex w-full cursor-pointer items-center gap-3 px-3 py-3 text-start text-[13px] transition-colors hover:bg-catch-blush",
+                      "flex w-full cursor-pointer items-center gap-3 px-3 py-3 text-start text-sm transition-colors hover:bg-catch-blush",
                       category?.id === cat.id
                         ? "font-bold text-catch-charcoal"
                         : "font-medium text-catch-muted",
@@ -152,7 +152,7 @@ export default function CatchCategoriesPanel({
                     <Link
                       href={`/category/${category.slug}`}
                       onClick={onClose}
-                      className="flex items-center gap-1 text-[13px] font-bold text-catch-charcoal"
+                      className="flex items-center gap-1 text-sm font-bold text-catch-charcoal"
                     >
                       {t("allProducts")}
                       <ChevronRight className="h-3 w-3 text-catch-muted-soft rtl:rotate-180" />
@@ -163,7 +163,7 @@ export default function CatchCategoriesPanel({
                       <Link
                         href={`/category/${group.slug}`}
                         onClick={onClose}
-                        className="flex items-center gap-1 text-[13px] font-bold text-catch-charcoal"
+                        className="flex items-center gap-1 text-sm font-bold text-catch-charcoal"
                       >
                         {group.name}
                         <ChevronRight className="h-3 w-3 text-catch-muted-soft rtl:rotate-180" />
@@ -175,7 +175,7 @@ export default function CatchCategoriesPanel({
                               <Link
                                 href={`/category/${child.slug}`}
                                 onClick={onClose}
-                                className="text-[13px] text-catch-muted"
+                                className="text-sm text-catch-muted"
                               >
                                 {child.name}
                               </Link>

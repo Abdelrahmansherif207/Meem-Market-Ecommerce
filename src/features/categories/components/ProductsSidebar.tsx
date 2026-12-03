@@ -125,7 +125,7 @@ export default function ProductsSidebar({
           </span>
         </span>
         {activeFilterCount > 0 && (
-          <span className="flex min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 py-0.5 text-[11px] font-bold leading-4 text-white">
+          <span className="flex min-w-5 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 py-0.5 text-xs font-bold leading-4 text-white">
             {activeFilterCount}
           </span>
         )}
@@ -234,7 +234,7 @@ export default function ProductsSidebar({
                   </span>
                   <span className="flex shrink-0 items-center gap-2">
                     {checkedItems.length > 0 && (
-                      <span className="flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 py-0.5 text-[11px] font-bold leading-4 text-white">
+                      <span className="flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 py-0.5 text-xs font-bold leading-4 text-white">
                         {checkedItems.length}
                       </span>
                     )}

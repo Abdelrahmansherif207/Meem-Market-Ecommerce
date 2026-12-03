@@ -62,7 +62,7 @@ export function ForgotPasswordForm({
           <button
             type="button"
             onClick={onDone}
-            className="mt-6 w-full rounded-2xl bg-primary px-4 py-3 text-sm font-semibold text-white transition hover:bg-primary-dark"
+            className="mt-6 w-full rounded-2xl bg-primary px-4 py-3 text-base font-semibold text-white transition hover:bg-primary-dark"
           >
             Back to Sign In
           </button>
@@ -94,7 +94,7 @@ export function ForgotPasswordForm({
               placeholder="name@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className={`w-full rounded-xl border bg-background px-4 py-2.5 text-sm text-text-primary outline-none transition focus:border-primary ${
+              className={`w-full rounded-xl border bg-background px-4 py-2.5 text-base text-text-primary outline-none transition focus:border-primary ${
                 fieldErrors.email ? "border-error" : "border-border"
               }`}
             />
@@ -175,7 +175,7 @@ export function ForgotPasswordForm({
                 type="password"
                 name="password"
                 placeholder="New password"
-                className={`w-full rounded-xl border bg-background px-4 py-2.5 text-sm text-text-primary outline-none transition focus:border-primary ${
+                className={`w-full rounded-xl border bg-background px-4 py-2.5 text-base text-text-primary outline-none transition focus:border-primary ${
                   fieldErrors.password ? "border-error" : "border-border"
                 }`}
               />
@@ -186,7 +186,7 @@ export function ForgotPasswordForm({
                 type="password"
                 name="password_confirmation"
                 placeholder="Confirm new password"
-                className={`w-full rounded-xl border bg-background px-4 py-2.5 text-sm text-text-primary outline-none transition focus:border-primary ${
+                className={`w-full rounded-xl border bg-background px-4 py-2.5 text-base text-text-primary outline-none transition focus:border-primary ${
                   fieldErrors.password_confirmation ? "border-error" : "border-border"
                 }`}
               />

@@ -29,11 +29,11 @@ export default function HomeSectionHeader({
           </span>
         )}
         <div className="min-w-0">
-          <h2 className="home-display text-xl font-bold text-(--home-ink) sm:text-[1.375rem] lg:text-2xl">
+          <h2 className="home-display text-xl font-bold text-(--home-ink) sm:text-2xl">
             {title}
           </h2>
           {subtitle && (
-            <p className="mt-0.5 truncate text-xs text-text-secondary sm:text-sm">
+            <p className="mt-0.5 truncate text-sm text-text-secondary">
               {subtitle}
             </p>
           )}

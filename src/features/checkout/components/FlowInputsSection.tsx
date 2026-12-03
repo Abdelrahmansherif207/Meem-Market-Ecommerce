@@ -86,7 +86,7 @@ export function FlowInputsSection({ inputs, values, errors, onChange, onBlurFiel
     <div className="rounded-2xl border-2 border-border bg-white p-6 space-y-5">
       <div className="flex items-center gap-2">
         <div className="h-1 rounded-full bg-primary w-6" />
-        <h2 className="text-sm font-bold uppercase tracking-wider text-text-primary">
+        <h2 className="text-base font-bold uppercase tracking-wider text-text-primary">
           {t("title")}
         </h2>
       </div>
@@ -137,7 +137,7 @@ function FlowField({ input, locale, value, options, error, onChange, onBlur }: F
   const label = localizedText(input.label as LocalizedText, locale);
   const placeholder = localizedText(input.placeholder, locale) || undefined;
   const helpText = localizedText(input.help_text, locale) || undefined;
-  const fieldClass = `w-full rounded-xl border-2 bg-white px-4 py-3 text-sm text-text-primary outline-none transition-colors placeholder:text-text-secondary/50 focus:border-primary ${
+  const fieldClass = `w-full rounded-xl border-2 bg-white px-4 py-3 text-base text-text-primary outline-none transition-colors placeholder:text-text-secondary/50 focus:border-primary ${
     error ? "border-red-300 focus:border-red-400" : "border-border"
   }`;
   const feedback = (
@@ -160,7 +160,7 @@ function FlowField({ input, locale, value, options, error, onChange, onBlur }: F
               onBlur={onBlur}
               className="h-4 w-4 accent-primary"
             />
-            <span className="text-sm font-medium text-text-primary">
+            <span className="text-base font-medium text-text-primary">
               {label}
               {isCheckoutRequired(input) && <span className="text-error"> *</span>}
             </span>
@@ -213,7 +213,7 @@ function FlowField({ input, locale, value, options, error, onChange, onBlur }: F
             {isCheckoutRequired(input) && <span className="text-error"> *</span>}
           </label>
           {options === null || options === undefined ? (
-            <div className="flex items-center justify-center gap-2 rounded-xl border-2 border-border px-4 py-3 text-sm text-text-secondary">
+            <div className="flex items-center justify-center gap-2 rounded-xl border-2 border-border px-4 py-3 text-base text-text-secondary">
               <Loader2 className="size-4 animate-spin" />
               {t("optionLoading")}
             </div>
@@ -248,7 +248,7 @@ function FlowField({ input, locale, value, options, error, onChange, onBlur }: F
             {isCheckoutRequired(input) && <span className="text-error"> *</span>}
           </label>
           {options === null || options === undefined ? (
-            <div className="flex items-center justify-center gap-2 rounded-xl border-2 border-border px-4 py-3 text-sm text-text-secondary">
+            <div className="flex items-center justify-center gap-2 rounded-xl border-2 border-border px-4 py-3 text-base text-text-secondary">
               <Loader2 className="size-4 animate-spin" />
               {t("optionLoading")}
             </div>
@@ -264,7 +264,7 @@ function FlowField({ input, locale, value, options, error, onChange, onBlur }: F
               {options.map((opt) => (
                 <label
                   key={opt.id}
-                  className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-text-primary hover:bg-surface"
+                  className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-base text-text-primary hover:bg-surface"
                 >
                   <input
                     type="checkbox"

@@ -195,7 +195,7 @@ export function NotificationsPage() {
             )}
 
             {total > 0 && (
-              <p className="mt-2 text-center text-[11px] text-text-secondary/70">
+              <p className="mt-2 text-center text-xs text-text-secondary/70">
                 {t("showing", { shown: notifications.length, total })}
               </p>
             )}

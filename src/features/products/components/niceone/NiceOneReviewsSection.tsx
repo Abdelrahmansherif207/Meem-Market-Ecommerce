@@ -78,7 +78,7 @@ export function NiceOneReviewsSection({ productId, reviews, onReviewSuccess }: N
     <div>
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-5">
-        <h2 className="text-lg font-bold text-text-primary">
+        <h2 className="text-xl font-bold text-text-primary">
           {t("reviewsTitle", { count: reviews.length })}
         </h2>
         <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ export function NiceOneReviewsSection({ productId, reviews, onReviewSuccess }: N
             aria-label={t("recentlyAdded")}
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortKey)}
-            className="cursor-pointer appearance-none rounded-md border border-line bg-page-gray px-3 py-2 text-xs font-medium text-text-secondary focus:outline-none"
+            className="cursor-pointer appearance-none rounded-md border border-line bg-page-gray px-3 py-2 text-sm font-medium text-text-secondary focus:outline-none"
           >
             <option value="recent">{t("recentlyAdded")}</option>
             <option value="high">{t("highestRating")}</option>
@@ -139,9 +139,9 @@ export function NiceOneReviewsSection({ productId, reviews, onReviewSuccess }: N
             const displayName = maskName(review.user?.name) ?? tProduct("anonymous");
 
             return (
-              <article key={review.id} className="py-4 text-xs">
+              <article key={review.id} className="py-4 text-sm">
                 <div className="flex items-start justify-between gap-3">
-                  <span className="truncate text-[11px] font-medium text-text-primary">
+                  <span className="truncate text-xs font-medium text-text-primary">
                     {displayName}
                   </span>
                   {own && editingReviewId !== review.id && (
@@ -151,7 +151,7 @@ export function NiceOneReviewsSection({ productId, reviews, onReviewSuccess }: N
                         setFormOpen(false);
                         setEditingReviewId(review.id);
                       }}
-                      className="flex items-center gap-1 text-[11px] text-text-muted transition hover:text-primary"
+                      className="flex items-center gap-1 text-xs text-text-muted transition hover:text-primary"
                     >
                       <Pencil className="size-3" aria-hidden />
                       {tProduct("editReview")}
@@ -166,7 +166,7 @@ export function NiceOneReviewsSection({ productId, reviews, onReviewSuccess }: N
                 </div>
 
                 {review.comment && (
-                  <p dir="auto" className="mt-1.5 text-start text-xs leading-relaxed text-text-primary">
+                  <p dir="auto" className="mt-1.5 text-start text-sm leading-[1.7] text-text-primary">
                     {review.comment}
                   </p>
                 )}
@@ -187,7 +187,7 @@ export function NiceOneReviewsSection({ productId, reviews, onReviewSuccess }: N
                   </span>
                 )}
 
-                <div className="mt-2 flex items-center gap-3 text-[11px] text-text-muted">
+                <div className="mt-2 flex items-center gap-3 text-xs text-text-muted">
                   <span className="flex items-center gap-1" aria-disabled>
                     <ThumbsUp className="size-3" aria-hidden />
                     {t("helpful", { count: 0 })}

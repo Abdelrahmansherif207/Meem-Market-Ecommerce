@@ -39,14 +39,14 @@ function ReviewRow({
   return (
     <div className={`flex items-start justify-between gap-4 py-3 ${last ? "" : "border-b border-border"}`}>
       <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{label}</p>
-        <p className="mt-1 text-sm text-text-primary whitespace-pre-line break-words">{value}</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-text-secondary">{label}</p>
+        <p className="mt-1 text-base text-text-primary whitespace-pre-line break-words">{value}</p>
       </div>
       <button
         type="button"
         onClick={onEdit}
         aria-label={`${label} — edit`}
-        className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/5"
+        className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
       >
         <Pencil className="size-3.5" aria-hidden="true" />
       </button>
@@ -168,7 +168,7 @@ export function ReviewStep({
         type="submit"
         disabled={submitDisabled}
         aria-busy={submitting}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-sm font-bold text-white transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-base font-bold text-white transition-all hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <Check className="size-4" aria-hidden="true" />
         {isFast

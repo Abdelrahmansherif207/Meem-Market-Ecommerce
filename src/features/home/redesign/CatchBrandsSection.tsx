@@ -126,7 +126,7 @@ export default async function CatchBrandsSection({
             </div>
             <span
               className={cn(
-                "line-clamp-1 text-[10px] font-bold uppercase tracking-[0.08em] text-catch-charcoal transition-colors group-hover:text-primary sm:text-xs",
+                "line-clamp-1 text-2xs font-bold uppercase tracking-[0.08em] text-catch-charcoal transition-colors group-hover:text-primary sm:text-xs",
                 isList ? "text-start" : "text-center",
               )}
             >

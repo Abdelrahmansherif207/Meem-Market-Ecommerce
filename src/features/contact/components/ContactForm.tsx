@@ -39,7 +39,7 @@ export default function ContactForm() {
           name="name"
           type="text"
           defaultValue={payload?.name || ""}
-          className="rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+          className="rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
           placeholder={t("namePlaceholder")}
         />
         {state?.fieldErrors?.name && (
@@ -56,7 +56,7 @@ export default function ContactForm() {
           name="email"
           type="email"
           defaultValue={payload?.email || ""}
-          className="rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+          className="rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
           placeholder={t("emailPlaceholder")}
         />
         {state?.fieldErrors?.email && (
@@ -73,7 +73,7 @@ export default function ContactForm() {
           name="subject"
           type="text"
           defaultValue={payload?.subject || ""}
-          className="rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+          className="rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
           placeholder={t("subjectPlaceholder")}
         />
         {state?.fieldErrors?.subject && (
@@ -90,7 +90,7 @@ export default function ContactForm() {
           name="message"
           rows={5}
           defaultValue={payload?.message || ""}
-          className="rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-y min-h-[120px]"
+          className="rounded-xl border border-border bg-background px-4 py-2.5 text-base outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors resize-y min-h-[120px]"
           placeholder={t("messagePlaceholder")}
         />
         {state?.fieldErrors?.message && (
@@ -101,7 +101,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+        className="w-full rounded-xl bg-primary px-6 py-3 text-base font-semibold text-white hover:bg-primary-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
       >
         {pending ? (
           <>

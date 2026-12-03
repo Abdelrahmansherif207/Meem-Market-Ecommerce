@@ -17,14 +17,14 @@ export function NiceOneInstallmentsWidget() {
       <span className="font-medium text-text-secondary">{t("installmentsTitle")}</span>
       <div className="flex items-center gap-2">
         <span
-          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold tracking-tight text-(--pdp-tabby-fg) bg-(--pdp-tabby-bg) border border-(--pdp-tabby-border)"
+          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-2xs font-bold tracking-tight text-(--pdp-tabby-fg) bg-(--pdp-tabby-bg) border border-(--pdp-tabby-border)"
           title="Tabby — pay in 4 installments"
         >
           tabby
           <Info className="size-3 opacity-70" aria-hidden />
         </span>
         <span
-          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-bold tracking-tight text-(--pdp-tamara-fg) bg-(--pdp-tamara-bg) border border-(--pdp-tamara-border)"
+          className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-2xs font-bold tracking-tight text-(--pdp-tamara-fg) bg-(--pdp-tamara-bg) border border-(--pdp-tamara-border)"
           title="Tamara — pay in installments"
         >
           tamara

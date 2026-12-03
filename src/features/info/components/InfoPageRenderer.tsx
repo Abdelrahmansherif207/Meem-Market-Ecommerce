@@ -77,7 +77,7 @@ export default async function InfoPageRenderer({ slug, locale }: InfoPageRendere
                       </>
                     )}
                     <div
-                      className={`prose-sm max-w-none ${section.title ? "mt-5" : ""} text-text-secondary leading-relaxed`}
+                      className={`prose-base max-w-none ${section.title ? "mt-5" : ""} text-base text-text-secondary leading-[1.7]`}
                       dangerouslySetInnerHTML={{ __html: section.content || "" }}
                     />
                   </section>

@@ -65,7 +65,7 @@ export default function MobileBottomNav() {
             )}
           >
             <item.icon className="h-5 w-5" />
-            <span className="text-[10px] leading-tight">{t(item.label)}</span>
+            <span className="text-2xs leading-tight">{t(item.label)}</span>
             {item.isCart && mounted && <CartBadge count={cartCount} />}
           </Link>
         ))}

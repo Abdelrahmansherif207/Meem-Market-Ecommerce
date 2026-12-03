@@ -45,7 +45,7 @@ export default function CatchHeaderActions({
   return (
     <div
       className={cn(
-        "flex items-center text-xs font-medium text-catch-charcoal",
+        "flex items-center text-sm font-medium text-catch-charcoal",
         compact ? "gap-3 lg:gap-4" : "gap-4 lg:gap-5",
         className,
       )}

@@ -70,7 +70,7 @@ export default function CatchMobileSearchBar({
         {leading}
         <form
           onSubmit={handleSubmit}
-          className="relative flex min-w-0 flex-1 items-center rounded-lg bg-catch-blush px-3 py-2"
+          className="relative flex min-h-11 min-w-0 flex-1 items-center rounded-lg bg-catch-blush px-3 py-2"
         >
           <Search className="pointer-events-none me-2 h-4 w-4 shrink-0 text-catch-muted-soft" />
           <input
@@ -80,7 +80,7 @@ export default function CatchMobileSearchBar({
             onBlur={handleBlur}
             onFocus={handleFocus}
             placeholder={placeholder}
-            className="w-full border-0 bg-transparent p-0 text-xs text-catch-charcoal placeholder:text-catch-muted-soft focus:outline-none focus:ring-0"
+            className="w-full border-0 bg-transparent p-0 text-base text-catch-charcoal placeholder:text-catch-muted-soft focus:outline-none focus:ring-0"
           />
         </form>
       </div>

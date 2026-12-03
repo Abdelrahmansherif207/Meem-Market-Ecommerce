@@ -79,11 +79,11 @@ export function CatchBannerSkeleton() {
   return (
     <section className="w-full" aria-hidden>
       <div
-        className={`catch-media-well rounded-2xl ${shimmer}`}
+        className={`catch-media-well rounded-lg md:rounded-2xl ${shimmer}`}
         style={
           {
             "--media-aspect": "1500 / 377",
-            "--media-aspect-mobile": "1500 / 377",
+            "--media-aspect-mobile": "2 / 1",
           } as CSSProperties
         }
       />

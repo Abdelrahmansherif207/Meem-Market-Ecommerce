@@ -38,7 +38,7 @@ export default function CatchCountdown({ endsAt }: CatchCountdownProps) {
             <span className="text-sm font-bold tabular-nums text-catch-charcoal">
               {isReady ? String(cell.value).padStart(2, "0") : "--"}
             </span>
-            <span className="mt-0.5 text-[9px] font-semibold text-catch-muted-soft">
+            <span className="mt-0.5 text-2xs font-semibold text-catch-muted-soft">
               {cell.label}
             </span>
           </span>

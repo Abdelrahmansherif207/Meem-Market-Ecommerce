@@ -81,7 +81,7 @@ export function NiceOneWishlistHeart({ product, selectedVariant }: NiceOneWishli
       {(error || notice) && (
         <p
           className={cn(
-            "mt-1 text-end text-[10px] leading-tight",
+            "mt-1 text-end text-2xs leading-tight",
             error ? "text-error" : "text-amber-600",
           )}
         >

@@ -69,11 +69,11 @@ export function NiceOneVariantSelector({
               {pricesLoading ? (
                 <Skeleton className="h-3 w-14" />
               ) : (
-                <span className="text-[11px] font-bold text-text-primary">
+                <span className="text-xs font-bold text-text-primary">
                   {formatNumber(variant.current_price, locale, decimalPlaces)} {currencySymbol}
                 </span>
               )}
-              <span className={cn("text-[10px]", inStock ? "text-success" : "text-error")}>
+              <span className={cn("text-2xs", inStock ? "text-success" : "text-error")}>
                 {inStock ? t("inStock", { count: variant.quantity }) : t("outOfStock")}
               </span>
             </button>

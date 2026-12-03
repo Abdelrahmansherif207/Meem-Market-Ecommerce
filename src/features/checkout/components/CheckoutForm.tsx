@@ -592,11 +592,11 @@ export function CheckoutForm({
     return (
       <div className="flex flex-col items-center justify-center py-24 text-center">
         <Store className="mb-4 size-12 text-text-secondary" aria-hidden="true" />
-        <h1 className="text-xl font-bold text-text-primary">{t("cartExpired")}</h1>
-        <p className="mt-2 text-sm text-text-secondary">{t("cartExpiredDesc")}</p>
+        <h1 className="text-2xl font-bold text-text-primary">{t("cartExpired")}</h1>
+        <p className="mt-2 text-base text-text-secondary">{t("cartExpiredDesc")}</p>
         <button
           onClick={() => router.push("/cart")}
-          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold text-white"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-2.5 text-base font-semibold text-white"
         >
           {t("goToCart")}
         </button>
@@ -612,22 +612,22 @@ export function CheckoutForm({
         className="flex flex-col items-center justify-center py-10 text-center"
       >
         <Loader2 className="mb-4 size-10 animate-spin text-primary" aria-hidden="true" />
-        <h1 className="text-xl font-bold text-text-primary">{t("processing")}</h1>
-        <p className="mt-2 text-sm text-text-secondary">{t("processingDesc")}</p>
+        <h1 className="text-2xl font-bold text-text-primary">{t("processing")}</h1>
+        <p className="mt-2 text-base text-text-secondary">{t("processingDesc")}</p>
         {navStalled && (
           <div className="mt-6 w-full max-w-sm rounded-2xl border-2 border-border bg-white p-5">
-            <p className="text-sm text-text-secondary">{t("navStalledHint")}</p>
+            <p className="text-base text-text-secondary">{t("navStalledHint")}</p>
             <div className="mt-4 flex items-center justify-center gap-3">
               <Link
                 href="/profile"
-                className="inline-flex items-center rounded-xl border border-border px-4 py-2 text-sm font-semibold text-text-primary transition-colors hover:bg-surface"
+                className="inline-flex items-center rounded-xl border border-border px-4 py-2 text-base font-semibold text-text-primary transition-colors hover:bg-surface"
               >
                 {t("checkOrders")}
               </Link>
               <button
                 type="button"
                 onClick={() => routeToPaymentSuccess(paymentOrderIdRef.current ?? undefined)}
-                className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:opacity-90"
+                className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-base font-semibold text-white transition-colors hover:opacity-90"
               >
                 {t("retry")}
               </button>
@@ -718,7 +718,7 @@ export function CheckoutForm({
         <div
           role="alert"
           aria-live="polite"
-          className="mb-6 rounded-xl border-2 border-red-200 bg-red-50 p-4 text-sm text-red-700"
+          className="mb-6 rounded-xl border-2 border-red-200 bg-red-50 p-4 text-base text-red-700"
         >
           {apiError}
         </div>
@@ -758,7 +758,7 @@ export function CheckoutForm({
                 <button
                   type="button"
                   onClick={() => goToStep(stepIndex - 1)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-semibold text-text-primary transition-colors hover:bg-surface"
+                  className="inline-flex items-center gap-2 rounded-xl border border-border px-5 py-3 text-base font-semibold text-text-primary transition-colors hover:bg-surface"
                 >
                   <ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true" />
                   {t("actions.back")}
@@ -768,7 +768,7 @@ export function CheckoutForm({
               )}
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3 text-sm font-bold text-white transition-all hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3 text-base font-bold text-white transition-all hover:opacity-90"
               >
                 {t("actions.continue")}
                 <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true" />

@@ -177,7 +177,7 @@ export default function HomeProductCard({
         {brandTag && (
           <Link
             href={`/tags/${brandTag.slug}`}
-            className="mt-1.5 block max-w-full truncate text-[15px] font-bold leading-5 text-(--home-ink) hover:text-(--home-rose-deep)"
+            className="mt-1.5 block max-w-full truncate text-base font-bold leading-snug text-(--home-ink) hover:text-(--home-rose-deep)"
           >
             {brandTag.name}
           </Link>
@@ -187,8 +187,8 @@ export default function HomeProductCard({
         <Link href={`/products/${item.slug}`} className="mt-0.5 block">
           <h3
             className={cn(
-              "line-clamp-2 text-[13px] leading-[18px] text-(--home-ink-muted) transition-colors group-hover/card:text-(--home-ink)",
-              brandTag ? "" : "mt-1.5 text-[14px] font-semibold text-(--home-ink)",
+              "line-clamp-2 text-sm leading-[1.5] text-(--home-ink-muted) transition-colors group-hover/card:text-(--home-ink)",
+              brandTag ? "" : "mt-1.5 text-base font-semibold text-(--home-ink)",
             )}
           >
             {item.title}
@@ -197,7 +197,7 @@ export default function HomeProductCard({
 
         {/* CMS gold badge (authentic/exclusive-style tag) */}
         {badgeText && !discountPercent && (
-          <span className="home-gold-glow mt-2 inline-flex w-fit items-center rounded-full bg-(--home-gold) px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+          <span className="home-gold-glow mt-2 inline-flex w-fit items-center rounded-full bg-(--home-gold) px-2 py-0.5 text-2xs font-bold uppercase tracking-wide text-white">
             {badgeText}
           </span>
         )}
@@ -209,7 +209,7 @@ export default function HomeProductCard({
               amount={safeOriginalPrice}
               currency={item.currency}
               decimals={2}
-              className="text-[12px] font-medium leading-4 text-(--home-ink-muted) line-through"
+              className="text-xs font-medium leading-4 text-(--home-ink-muted) line-through"
             />
           </div>
         )}
@@ -227,11 +227,11 @@ export default function HomeProductCard({
                 amount={safePrice}
                 currency={item.currency}
                 decimals={2}
-                className="text-[17px] font-extrabold leading-6 text-(--home-vermilion)"
+                className="text-lg font-bold leading-6 text-(--home-vermilion)"
               />
               {discountPercent > 0 && (
                 <span
-                  className="rounded-full px-2 py-[2px] text-[11px] font-bold"
+                  className="rounded-full px-2 py-[2px] text-xs font-bold"
                   style={{
                     background: "rgba(201, 59, 43, 0.08)",
                     color: "#c93b2b",
@@ -261,7 +261,7 @@ function RatingStar({ value }: { value?: number }) {
 
   return (
     <span className="flex items-baseline gap-1 leading-6" dir="ltr">
-      <span className="text-[15px] font-bold text-(--home-ink)">
+      <span className="text-base font-bold text-(--home-ink)">
         {normalized.toFixed(1)}
       </span>
       <Star

@@ -36,7 +36,7 @@ export function SearchInput({
         type="search"
         placeholder=" "
         className={cn(
-          "peer h-10 w-full rounded-lg border bg-background ps-3 pe-10 py-5 text-sm text-text-primary placeholder:text-transparent focus:outline-none focus:border-transparent focus:ring-2 focus:ring-primary/20",
+          "peer h-10 w-full rounded-lg border bg-background ps-3 pe-10 py-5 text-base text-text-primary placeholder:text-transparent focus:outline-none focus:border-transparent focus:ring-2 focus:ring-primary/20",
           inputClassName,
         )}
       />

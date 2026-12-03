@@ -104,24 +104,24 @@ export function RecommendedProductCard({
       {explicitBadge ? (
         <span
           title={explicitBadge}
-          className="pointer-events-none absolute start-2 top-2 z-10 inline-flex h-5 max-w-[calc(100%-2.75rem)] items-center overflow-hidden rounded-full bg-primary px-2 text-[9px] font-semibold leading-none text-white"
+          className="pointer-events-none absolute start-2 top-2 z-10 inline-flex h-5 max-w-[calc(100%-2.75rem)] items-center overflow-hidden rounded-full bg-primary px-2 text-2xs font-semibold leading-none text-white"
         >
           <span className="truncate">{explicitBadge}</span>
         </span>
       ) : item.flashSaleActive ? (
-        <span className="pointer-events-none absolute start-2 top-2 z-10 inline-flex max-w-[calc(100%-2.75rem)] items-center overflow-hidden rounded bg-discount px-1.5 py-0.5 text-[9px] font-bold leading-none text-white">
+        <span className="pointer-events-none absolute start-2 top-2 z-10 inline-flex max-w-[calc(100%-2.75rem)] items-center overflow-hidden rounded bg-discount px-1.5 py-0.5 text-2xs font-bold leading-none text-white">
           <NiceOneCountdown
             endDate={item.flashEndDate ?? null}
             alwaysShow
             fallbackText={tPdp("flashDeal")}
             prefix={tPdp("endsInLabel")}
-            className="gap-1 whitespace-nowrap rounded-none bg-transparent px-0 py-0 text-[9px] font-bold leading-none"
+            className="gap-1 whitespace-nowrap rounded-none bg-transparent px-0 py-0 text-2xs font-bold leading-none"
           />
         </span>
       ) : isLowStock ? (
         <span
           title={t("lowStock", { count: safeStock })}
-          className="pointer-events-none absolute start-2 top-2 z-10 inline-flex h-5 max-w-[calc(100%-2.75rem)] items-center overflow-hidden rounded-full bg-primary px-1.5 text-[9px] font-semibold leading-none text-white"
+          className="pointer-events-none absolute start-2 top-2 z-10 inline-flex h-5 max-w-[calc(100%-2.75rem)] items-center overflow-hidden rounded-full bg-primary px-1.5 text-2xs font-semibold leading-none text-white"
         >
           <span className="truncate">
             {t("lowStock", { count: safeStock })}
@@ -151,7 +151,7 @@ export function RecommendedProductCard({
         </span>
 
         {rating > 0 ? (
-          <span className="flex items-center gap-1 text-[10px]">
+          <span className="flex items-center gap-1 text-2xs">
             <span className="font-bold text-amber-500">{rating}</span>
             <Star
               className="size-2.5 fill-yellow-400 text-yellow-400"
@@ -160,7 +160,7 @@ export function RecommendedProductCard({
           </span>
         ) : null}
 
-        <span className="mt-0.5 line-clamp-2 text-[11px] font-medium leading-tight text-text-primary">
+        <span className="mt-0.5 line-clamp-2 text-sm font-medium leading-snug text-text-primary">
           {item.title}
         </span>
       </Link>
@@ -175,17 +175,17 @@ export function RecommendedProductCard({
                 <Price
                   amount={safeOriginalPrice}
                   currency={item.currency}
-                  className="block text-[10px] leading-none text-text-muted line-through"
+                  className="block text-xs leading-none text-text-muted line-through"
                 />
               ) : null}
               <span className="flex flex-wrap items-center gap-1">
                 <Price
                   amount={safePrice}
                   currency={item.currency}
-                  className="text-xs font-bold text-discount"
+                  className="text-sm font-bold text-discount"
                 />
                 {discountPercent > 0 ? (
-                  <span className="rounded bg-primary-tint px-1 text-[10px] font-bold text-discount">
+                  <span className="rounded bg-primary-tint px-1 text-2xs font-bold text-discount">
                     -{discountPercent}%
                   </span>
                 ) : null}

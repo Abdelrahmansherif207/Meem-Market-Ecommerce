@@ -64,7 +64,7 @@ export default async function BeautyJournal({
                 />
               </div>
               <div className="p-4 pb-0">
-                <div className="mb-1 flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-(--home-ink-muted)">
+                <div className="mb-1 flex items-center gap-1.5 text-xs uppercase tracking-wider text-(--home-ink-muted)">
                   <span>{t(`articles.${article.key}.category`)}</span>
                   <span aria-hidden>•</span>
                   <span>{t(`articles.${article.key}.readTime`)}</span>

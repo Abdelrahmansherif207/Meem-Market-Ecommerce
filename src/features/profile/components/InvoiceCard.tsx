@@ -40,7 +40,7 @@ export function InvoiceCard({ invoice, onViewDetails }: InvoiceCardProps) {
         </div>
 
         <div className="flex items-center gap-3">
-          <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full capitalize ${statusClass}`}>
+          <span className={`text-xs font-semibold px-2.5 py-1 rounded-full capitalize ${statusClass}`}>
             {t(`status.${invoice.status}`, { defaultValue: invoice.status })}
           </span>
           <Price
