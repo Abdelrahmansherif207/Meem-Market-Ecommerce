@@ -1,5 +1,9 @@
 import type { CSSProperties } from "react";
 import type { SectionFrontSetting } from "../types";
+import {
+  parseIntegerSetting,
+  resolveCategoryGridConfig,
+} from "./categoryGrid";
 
 const shimmer = "animate-pulse rounded-xl bg-catch-border-soft";
 
@@ -92,24 +96,71 @@ export function CatchBannerSkeleton() {
 }
 
 /** Category rail placeholder: 4 visible mobile / 8 desktop. */
-export function CatchCategoriesSkeleton() {
+export function CatchCategoriesSkeleton({
+  setting,
+}: {
+  setting?: SectionFrontSetting;
+}) {
+  const config = resolveCategoryGridConfig(setting);
+  const sliderColumns = parseIntegerSetting(setting?.columns_count, 8);
+  // The real section renders the largest breakpoint's tile count and hides
+  // the overflow per breakpoint; the placeholder does the same.
+  const placeholderCount = config.maxVisible;
+
   return (
     <section className="space-y-4" aria-hidden>
       <div className="flex items-center justify-between">
         <div className={`h-6 w-56 ${shimmer}`} />
         <div className={`h-4 w-16 ${shimmer}`} />
       </div>
-      <div className="grid grid-flow-col auto-cols-[calc((100%-2.25rem)/4)] gap-3 overflow-hidden lg:auto-cols-[calc((100%-7rem)/8)] lg:gap-4">
-        {Array.from({ length: 8 }).map((_, i) => (
-          <div
-            key={i}
-            className="flex flex-col gap-2 rounded-2xl border border-catch-border-soft bg-white p-2"
-          >
-            <div className={`aspect-square w-full ${shimmer}`} />
-            <div className={`mx-auto h-3 w-3/4 ${shimmer}`} />
-          </div>
-        ))}
-      </div>
+      {config.layout === "slider" ? (
+        <div
+          className="catch-category-rail"
+          style={{ "--cat-cols": sliderColumns } as CSSProperties}
+        >
+          {Array.from({ length: 8 }).map((_, i) => (
+            <div
+              key={i}
+              className="flex min-w-0 flex-col gap-2 rounded-2xl border border-catch-border-soft bg-white p-2"
+            >
+              <div className={`aspect-square w-full ${shimmer}`} />
+              <div className={`mx-auto h-3 w-3/4 ${shimmer}`} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div
+          className="catch-category-grid"
+          data-cat-tile-mobile={config.mobile.tileMode}
+          data-cat-tile-tablet={config.tablet.tileMode}
+          data-cat-tile-desktop={config.desktop.tileMode}
+          style={
+            {
+              "--cat-cols-mobile": config.mobile.columns,
+              "--cat-cols-tablet": config.tablet.columns,
+              "--cat-cols-desktop": config.desktop.columns,
+            } as CSSProperties
+          }
+        >
+          {Array.from({ length: placeholderCount }).map((_, i) => (
+            <div
+              key={i}
+              className="catch-category-tile"
+              data-cat-hide-mobile={i >= config.mobile.slots ? "true" : undefined}
+              data-cat-hide-tablet={i >= config.tablet.slots ? "true" : undefined}
+              data-cat-hide-desktop={
+                i >= config.desktop.slots ? "true" : undefined
+              }
+            >
+              <div className="catch-category-tile__image">
+                <div className={`h-full w-full ${shimmer}`} />
+              </div>
+              <div className={`mx-auto h-3 w-3/4 ${shimmer}`} />
+              <div className={`mx-auto h-2.5 w-1/2 ${shimmer}`} />
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
