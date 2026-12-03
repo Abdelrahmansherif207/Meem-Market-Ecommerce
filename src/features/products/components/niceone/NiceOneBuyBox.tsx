@@ -73,7 +73,6 @@ export function NiceOneBuyBox({ product, selectedVariant, pricesLoading = false 
           incrementDisabled={!stock.inStock || cartQuantity >= maxQuantity}
           disabled={isPending}
           variant="pill"
-          alwaysExpanded
           incrementLabel={t("increaseQuantity")}
           decrementLabel={t("decreaseQuantity")}
           removeLabel={t("removeItem")}
@@ -96,7 +95,7 @@ export function NiceOneBuyBox({ product, selectedVariant, pricesLoading = false 
         </Button>
       )}
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-text-secondary">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-secondary">
         <span>
           {t("sku")}: {product.sku}
         </span>

@@ -63,7 +63,7 @@ export function NiceOneStickyBar({ product, selectedVariant, pricesLoading = fal
   return (
     <div className="fixed inset-x-0 bottom-14 z-40 flex items-center gap-3 border-t border-line bg-white/95 px-4 py-3 shadow-elev-2 backdrop-blur lg:hidden">
       <div className="flex flex-col">
-        <span className="text-[10px] leading-none text-text-muted">{t("totalPrice")}</span>
+        <span className="text-2xs leading-none text-text-muted">{t("totalPrice")}</span>
         {pricesLoading ? (
           <Skeleton className="mt-1 h-6 w-24" />
         ) : (
@@ -86,7 +86,6 @@ export function NiceOneStickyBar({ product, selectedVariant, pricesLoading = fal
           incrementDisabled={!stock.inStock || cartQuantity >= maxQuantity}
           disabled={isPending}
           variant="pill"
-          alwaysExpanded
           incrementLabel={tProduct("increaseQuantity")}
           decrementLabel={tProduct("decreaseQuantity")}
           removeLabel={tProduct("removeItem")}
@@ -96,7 +95,7 @@ export function NiceOneStickyBar({ product, selectedVariant, pricesLoading = fal
           type="button"
           onClick={handleAddToCart}
           disabled={!stock.inStock || isPending}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-secondary py-3.5 text-xs font-bold tracking-wide text-text-primary shadow-elev-1 transition-colors hover:bg-secondary-dark hover:text-white active:bg-secondary-dark active:text-white disabled:pointer-events-none disabled:opacity-60"
+          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-secondary py-3.5 text-sm font-bold tracking-wide text-text-primary shadow-elev-1 transition-colors hover:bg-secondary-dark hover:text-white active:bg-secondary-dark active:text-white disabled:pointer-events-none"
         >
           {isPending ? (
             <Loader2 className="size-4 animate-spin" aria-hidden />

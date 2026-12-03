@@ -40,7 +40,7 @@ export function CartSummary({
     <div className="rounded-2xl border-2 border-border bg-white p-5 space-y-5">
       <div className="flex items-center gap-2">
         <div className="h-1 w-6 rounded-full bg-primary" />
-        <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">{t("orderSummary")}</h3>
+        <h3 className="text-base font-bold uppercase tracking-wider text-text-primary">{t("orderSummary")}</h3>
       </div>
 
       <div className="space-y-3">
@@ -52,7 +52,7 @@ export function CartSummary({
                 {t("scheduledTitle")} <span className="text-xs text-text-secondary">({totalQty} {t("cartItems", { count: totalQty })})</span>
               </span>
             </div>
-            <Price amount={subtotal} className="text-sm font-semibold text-text-primary" />
+            <Price amount={subtotal} className="text-base font-semibold text-text-primary" />
           </div>
         )}
       </div>
@@ -67,13 +67,13 @@ export function CartSummary({
             {appliedCoupon?.code && (
               <span
                 dir="ltr"
-                className="truncate rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-semibold text-success"
+                className="truncate rounded-full bg-success/10 px-2 py-0.5 text-xs font-semibold text-success"
               >
                 {appliedCoupon.code}
               </span>
             )}
           </div>
-          <Price amount={couponDiscount} prefix="-" className="shrink-0 text-sm font-semibold text-success" />
+          <Price amount={couponDiscount} prefix="-" className="shrink-0 text-base font-semibold text-success" />
         </div>
       )}
 
@@ -87,16 +87,16 @@ export function CartSummary({
                 : t("tax")}
             </span>
           </div>
-          <Price amount={taxAmount} className="text-sm font-semibold text-text-primary" />
+          <Price amount={taxAmount} className="text-base font-semibold text-text-primary" />
         </div>
       )}
 
       <div className="border-t border-border pt-3 space-y-1">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-medium uppercase tracking-wider text-text-secondary">{t("total")}</span>
-          <Price amount={Math.max(0, total)} className="text-lg font-bold text-text-primary" />
+          <span className="text-sm font-medium uppercase tracking-wider text-text-secondary">{t("total")}</span>
+          <Price amount={Math.max(0, total)} className="text-xl font-bold text-text-primary" />
         </div>
-        <p className="text-[11px] text-text-secondary text-end">
+        <p className="text-xs text-text-secondary text-end">
           ({totalQty} {t("cartItems", { count: totalQty })})
         </p>
       </div>

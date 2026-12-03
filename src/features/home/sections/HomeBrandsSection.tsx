@@ -51,7 +51,7 @@ export default async function HomeBrandsSection({
         action={
           <Link
             href="/brands"
-            className="text-[11px] font-bold uppercase tracking-wider text-(--home-ink) transition-colors hover:text-[#d88b97]"
+            className="text-xs font-bold uppercase tracking-wider text-(--home-ink) transition-colors hover:text-[#d88b97]"
           >
             {t("viewAll")} →
           </Link>

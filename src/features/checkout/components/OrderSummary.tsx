@@ -48,7 +48,7 @@ export function OrderSummary({
     <div className="rounded-2xl border-2 border-border bg-white p-5 space-y-4">
       <div className="flex items-center gap-2">
         <div className="h-1 w-6 rounded-full bg-primary" />
-        <h3 className="text-sm font-bold uppercase tracking-wider text-text-primary">
+        <h3 className="text-base font-bold uppercase tracking-wider text-text-primary">
           {t("orderSummary")}
         </h3>
       </div>
@@ -61,7 +61,7 @@ export function OrderSummary({
               {t("subtotal")} ({totalQuantity} {t("items")})
             </span>
           </div>
-          <Price amount={subtotal} className="text-sm font-semibold text-text-primary" />
+          <Price amount={subtotal} className="text-base font-semibold text-text-primary" />
         </div>
 
         {promotionDiscount > 0 && (
@@ -70,7 +70,7 @@ export function OrderSummary({
               <Tag className="h-3.5 w-3.5 text-success shrink-0" />
               <span className="text-sm text-success">{t("promotionDiscount")}</span>
             </div>
-            <Price amount={promotionDiscount} prefix="-" className="text-sm font-semibold text-success" />
+            <Price amount={promotionDiscount} prefix="-" className="text-base font-semibold text-success" />
           </div>
         )}
 
@@ -80,7 +80,7 @@ export function OrderSummary({
               <Minus className="h-3.5 w-3.5 text-success shrink-0" />
               <span className="text-sm text-success">{t("couponDiscount")}</span>
             </div>
-            <Price amount={couponDiscount} prefix="-" className="text-sm font-semibold text-success" />
+            <Price amount={couponDiscount} prefix="-" className="text-base font-semibold text-success" />
           </div>
         )}
 
@@ -103,7 +103,7 @@ export function OrderSummary({
                   )}
                 </span>
               </div>
-              <span className="text-sm font-semibold text-success">{t("freeShipping")}</span>
+              <span className="text-base font-semibold text-success">{t("freeShipping")}</span>
             </div>
           ) : (
             <div className="flex items-center justify-between">
@@ -116,7 +116,7 @@ export function OrderSummary({
                   )}
                 </span>
               </div>
-              <Price amount={shipping.fee} className="text-sm font-semibold text-text-primary" />
+              <Price amount={shipping.fee} className="text-base font-semibold text-text-primary" />
             </div>
           )
         ) : null}
@@ -131,7 +131,7 @@ export function OrderSummary({
                   : t("tax")}
               </span>
             </div>
-            <Price amount={taxAmount} className="text-sm font-semibold text-text-primary" />
+            <Price amount={taxAmount} className="text-base font-semibold text-text-primary" />
           </div>
         )}
       </div>
@@ -144,12 +144,12 @@ export function OrderSummary({
 
       <div className="border-t border-border pt-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-medium uppercase tracking-wider text-text-secondary">
+          <span className="text-sm font-medium uppercase tracking-wider text-text-secondary">
             {t("total")}
           </span>
-          <Price amount={Math.max(0, total)} className="text-lg font-bold text-text-primary" />
+          <Price amount={Math.max(0, total)} className="text-xl font-bold text-text-primary" />
         </div>
-        <p className="text-[11px] text-text-secondary text-right mt-1">
+        <p className="text-xs text-text-secondary text-right mt-1">
           ({totalQuantity} {t("items")})
         </p>
       </div>

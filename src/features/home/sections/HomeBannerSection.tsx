@@ -123,7 +123,7 @@ export function CampaignBannerCreative({
 
       <span className={dark ? "relative z-10 block max-w-lg" : "relative z-10 block max-w-lg text-[#70343f]"}>
         {eyebrow && (
-          <span className="mb-2 inline-block rounded bg-[#d88b97] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+          <span className="mb-2 inline-block rounded bg-[#d88b97] px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white">
             {eyebrow}
           </span>
         )}
@@ -140,8 +140,8 @@ export function CampaignBannerCreative({
           <span
             className={
               dark
-                ? "mt-1.5 block text-[12px] leading-[18px] text-white/80 line-clamp-2 sm:text-sm"
-                : "mt-1.5 block text-[12px] leading-[18px] text-[#70343f]/90 line-clamp-2 sm:text-sm"
+                ? "mt-1.5 block text-sm leading-[1.6] text-white/80 line-clamp-2 sm:text-base"
+                : "mt-1.5 block text-sm leading-[1.6] text-[#70343f]/90 line-clamp-2 sm:text-base"
             }
           >
             {banner.description}
@@ -151,8 +151,8 @@ export function CampaignBannerCreative({
           <span
             className={
               dark
-                ? "mt-4 inline-flex items-center gap-1 rounded bg-white px-4 py-2 text-[13px] font-bold text-(--home-primary) transition-colors group-hover/b:bg-[#f4f3f1]"
-                : "mt-4 inline-flex items-center gap-1 rounded bg-[#d88b97] px-4 py-2 text-[13px] font-bold text-white transition-colors group-hover/b:bg-[#793c47]"
+                ? "mt-4 inline-flex items-center gap-1 rounded bg-white px-4 py-2 text-sm font-bold text-(--home-primary) transition-colors group-hover/b:bg-[#f4f3f1]"
+                : "mt-4 inline-flex items-center gap-1 rounded bg-[#d88b97] px-4 py-2 text-sm font-bold text-white transition-colors group-hover/b:bg-[#793c47]"
             }
           >
             {ctaLabel}

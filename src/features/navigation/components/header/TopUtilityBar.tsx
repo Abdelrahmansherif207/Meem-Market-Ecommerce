@@ -20,7 +20,7 @@ export default async function TopUtilityBar({
 
   return (
     <div className="w-full bg-[#121214] text-white">
-      <div className="mx-auto flex h-9 max-w-[1240px] items-center justify-between px-4 text-[11px] font-semibold">
+      <div className="mx-auto flex h-9 max-w-[1240px] items-center justify-between px-4 text-xs font-semibold">
         {/* Deliver to (real geolocation city) + authenticity claim */}
         <div className="flex min-w-0 items-center gap-4">
           <div className="flex min-w-0 items-center gap-1.5">

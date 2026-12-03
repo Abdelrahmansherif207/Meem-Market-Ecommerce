@@ -136,7 +136,7 @@ export function ProfileImageUpload({
               Drag &amp; drop or{" "}
               <span className="font-medium text-primary">browse</span>
             </p>
-            <p className="mt-0.5 text-[10px] text-text-secondary/70">
+            <p className="mt-0.5 text-2xs text-text-secondary/70">
               PNG, JPG, GIF up to 10 MB
             </p>
           </div>

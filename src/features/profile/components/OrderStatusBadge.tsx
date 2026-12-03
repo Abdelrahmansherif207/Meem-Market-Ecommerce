@@ -97,7 +97,7 @@ export function OrderStatusBadge({ order, className }: OrderStatusBadgeProps) {
 
   return (
     <span
-      className={`text-[11px] font-semibold px-2.5 py-1 rounded-full ${colorClass} ${className ?? ""}`}
+      className={`text-xs font-semibold px-2.5 py-1 rounded-full ${colorClass} ${className ?? ""}`}
       title={code}
     >
       {label || prettifyStatusCode(code)}

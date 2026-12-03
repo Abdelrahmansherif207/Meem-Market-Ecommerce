@@ -36,7 +36,7 @@ export default function HomeCountdown({ endsAt }: HomeCountdownProps) {
 
   return (
     <div className="home-glass flex items-center gap-2 rounded-xl border border-(--home-stroke) px-3 py-1.5 shadow-sm">
-      <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
+      <span className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-text-secondary">
         <Timer className="size-4 text-(--home-rose)" aria-hidden />
         {t("endsIn")}
       </span>

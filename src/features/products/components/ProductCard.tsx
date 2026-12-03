@@ -211,13 +211,13 @@ export default function ProductCard({
       >
         <div className="min-w-0 overflow-hidden pt-0.5">
           {!explicitBadge && item.flashSaleActive ? (
-            <span className="inline-flex h-5 max-w-full min-w-0 items-center overflow-hidden rounded-full bg-primary px-2 text-[10px] leading-none text-white">
+            <span className="inline-flex h-5 max-w-full min-w-0 items-center overflow-hidden rounded-full bg-primary px-2 text-2xs leading-none text-white">
               <NiceOneCountdown
                 endDate={item.flashEndDate ?? null}
                 alwaysShow
                 fallbackText={tPdp("flashDeal")}
                 prefix={tPdp("endsInLabel")}
-                className="h-5 gap-1 whitespace-nowrap rounded-none bg-transparent px-0 py-0 text-[9px] font-semibold leading-none sm:text-[10px]"
+                className="h-5 gap-1 whitespace-nowrap rounded-none bg-transparent px-0 py-0 text-[10px] font-semibold leading-none sm:text-2xs"
               />
             </span>
           ) : badge ? (
@@ -226,8 +226,8 @@ export default function ProductCard({
               className={cn(
                 "inline-flex h-5 max-w-full items-center overflow-hidden rounded-full bg-primary font-semibold leading-none text-white",
                 isLowStock
-                  ? "px-1.5 text-[9px] sm:px-2 sm:text-[10px]"
-                  : "px-2 text-[10px]",
+                  ? "px-1.5 text-[10px] sm:px-2 sm:text-2xs"
+                  : "px-2 text-2xs",
               )}
             >
               <span className="truncate">{badge}</span>
@@ -299,7 +299,7 @@ export default function ProductCard({
                 floatingButtonClass,
                 "cursor-pointer bg-primary text-white shadow-md hover:bg-primary-active",
                 animating && "scale-110",
-                isPending && "cursor-not-allowed opacity-70",
+                isPending && "cursor-not-allowed",
               )}
             >
               <AddToCartIcon className="h-5 w-5" />
@@ -326,11 +326,11 @@ export default function ProductCard({
         )}
       >
         <div className="flex min-h-4 items-center justify-between gap-2">
-          <span className="truncate text-[10px] font-bold uppercase tracking-[0.08em] text-catch-muted">
+          <span className="truncate text-2xs font-bold uppercase tracking-[0.08em] text-catch-muted">
             {brandName}
           </span>
           {rating > 0 ? (
-            <span className="flex shrink-0 items-center gap-0.5 rounded-full bg-catch-surface px-1.5 py-0.5 text-[10px] font-semibold text-catch-charcoal">
+            <span className="flex shrink-0 items-center gap-0.5 rounded-full bg-catch-surface px-1.5 py-0.5 text-2xs font-semibold text-catch-charcoal">
               {rating}
               <Star className="size-2.5 fill-catch-rose text-catch-rose" />
               {item.reviewsCount != null && item.reviewsCount > 0 ? (
@@ -340,7 +340,7 @@ export default function ProductCard({
           ) : null}
         </div>
 
-        <h3 className="line-clamp-2 min-h-9 text-xs font-medium leading-[1.45] text-catch-charcoal transition-colors group-hover:text-primary">
+        <h3 className="line-clamp-2 min-h-10 text-sm font-medium leading-[1.55] text-catch-charcoal transition-colors group-hover:text-primary">
           {item.title}
         </h3>
 
@@ -349,7 +349,7 @@ export default function ProductCard({
             {item.tags.slice(0, 2).map((tag) => (
               <span
                 key={tag.id}
-                className="shrink-0 whitespace-nowrap rounded-full bg-catch-surface px-1.5 py-0.5 text-[9px] font-medium leading-4 text-catch-muted"
+                className="shrink-0 whitespace-nowrap rounded-full bg-catch-surface px-1.5 py-0.5 text-2xs font-medium leading-4 text-catch-muted"
               >
                 #{tag.name}
               </span>
@@ -369,18 +369,18 @@ export default function ProductCard({
                 <Price
                   amount={safeOriginalPrice}
                   currency={item.currency}
-                  className="block text-[10px] font-medium text-catch-muted-soft line-through"
+                  className="block text-xs font-medium text-catch-muted-soft line-through"
                 />
               ) : null}
               <div className="flex items-center gap-1.5">
                 <Price
                   amount={safePrice}
                   currency={item.currency}
-                  className="text-sm font-bold tracking-wide text-primary sm:text-base"
+                  className="text-base font-bold text-primary"
                 />
                 {discountPercent > 0 ? (
                   <span
-                    className="flex h-4 items-center rounded-full bg-catch-blush px-1.5 text-[10px] font-semibold text-primary"
+                    className="flex h-4 items-center rounded-full bg-catch-blush px-1.5 text-2xs font-semibold text-primary"
                     dir="ltr"
                   >
                     -{discountPercent}%

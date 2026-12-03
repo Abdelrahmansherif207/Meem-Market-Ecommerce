@@ -2,7 +2,7 @@ import { forwardRef, type InputHTMLAttributes, type TextareaHTMLAttributes, type
 import { cn } from "@/shared/utils/cn";
 
 const FIELD_BASE =
-  "w-full rounded-lg border bg-white text-sm text-text-primary placeholder:text-text-muted transition-colors duration-200 focus:border-primary/50 focus:outline-none disabled:cursor-not-allowed disabled:bg-surface disabled:opacity-60";
+  "w-full rounded-lg border bg-white text-base text-text-primary placeholder:text-text-muted transition-colors duration-200 focus:border-primary/50 focus:outline-none disabled:cursor-not-allowed disabled:bg-surface disabled:opacity-60";
 
 interface FieldWrapperProps {
   label?: string;
@@ -17,7 +17,7 @@ export function FieldWrapper({ label, error, hint, htmlFor, children, className 
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
       {label && (
-        <label htmlFor={htmlFor} className="text-xs font-semibold text-text-primary">
+        <label htmlFor={htmlFor} className="text-sm font-semibold text-text-primary">
           {label}
         </label>
       )}

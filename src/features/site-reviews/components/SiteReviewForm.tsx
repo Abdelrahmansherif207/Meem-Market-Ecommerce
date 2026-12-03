@@ -71,7 +71,7 @@ export function SiteReviewForm() {
   }
 
   const inputClasses =
-    "w-full rounded-xl border bg-background px-4 py-3 text-sm text-text-primary outline-none transition placeholder:text-text-secondary/70 focus:border-primary focus:ring-2 focus:ring-primary/10";
+    "w-full rounded-xl border bg-background px-4 py-3 text-base text-text-primary outline-none transition placeholder:text-text-secondary/70 focus:border-primary focus:ring-2 focus:ring-primary/10";
   const errorInput = "border-error";
   const normalInput = "border-border";
 

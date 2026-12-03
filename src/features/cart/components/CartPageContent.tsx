@@ -597,7 +597,7 @@ export function CartPageContent({
           </div>
           <button
             onClick={handleRetrySync}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 transition-colors"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-red-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-700 transition-colors"
           >
             <RefreshCw className="h-3 w-3" />
             Retry sync
@@ -606,7 +606,7 @@ export function CartPageContent({
       )}
 
       <div className="flex items-center justify-between">
-        <h2 className="text-lg sm:text-xl font-bold">{t("title")}</h2>
+        <h2 className="text-2xl sm:text-3xl font-bold">{t("title")}</h2>
       </div>
 
       {displayItems.length === 0 ? (
@@ -617,7 +617,7 @@ export function CartPageContent({
           actions={
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3 text-sm font-bold text-white shadow-sm shadow-primary/40 transition-all hover:bg-primary-dark hover:shadow-md"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3 text-base font-bold text-white shadow-sm shadow-primary/40 transition-all hover:bg-primary-dark hover:shadow-md"
             >
               {t("startShopping")}
             </Link>

@@ -36,11 +36,11 @@ button {
   --color-border-subtle: #f3f7f1;
   --color-discount: #c62828;
 
-  /* IBM Plex Sans Arabic across both locales (Arabic and Latin glyphs) */
-  --font-sans: var(--font-ibm-arabic), "IBM Plex Sans Arabic", sans-serif;
-  --default-font-family: var(--font-ibm-arabic), "IBM Plex Sans Arabic", sans-serif;
-  --font-family-body: var(--font-ibm-arabic), "IBM Plex Sans Arabic", sans-serif;
-  --font-family-heading: var(--font-ibm-arabic), "IBM Plex Sans Arabic", sans-serif;
+  /* Arabic-first type system: El Messiri for headings, Tajawal for UI/body */
+  --font-sans: var(--font-tajawal), "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --default-font-family: var(--font-tajawal), "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-family-body: var(--font-tajawal), "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  --font-family-heading: var(--font-el-messiri), var(--font-tajawal), "El Messiri", "Tajawal", serif;
 
   /* Nice One screen recreation tokens — pink #E90276 mapped to brand green */
   --color-ink: #202820;            /* screen dark */
@@ -77,39 +77,85 @@ button {
   --shadow-elev-2: 0 4px 12px -2px rgba(28, 26, 26, 0.08), 0 2px 4px -2px rgba(28, 26, 26, 0.05);
   --shadow-elev-3: 0 12px 28px -6px rgba(28, 26, 26, 0.14), 0 4px 10px -6px rgba(28, 26, 26, 0.06);
 
-  /* Typography scale — replaces scattered text-[Npx] values */
+  /* Typography scale — 4px-friendly steps with Arabic-safe line heights */
   --text-2xs: 0.6875rem;   /* 11px — micro metadata, badge text */
-  --text-2xs--line-height: 1.45;
+  --text-2xs--line-height: 1.5;
   --text-xs: 0.75rem;      /* 12px — captions, labels */
-  --text-xs--line-height: 1.5;
-  --text-sm: 0.8125rem;    /* 13px — secondary body, nav items */
-  --text-sm--line-height: 1.55;
-  --text-base: 0.875rem;   /* 14px — default body */
-  --text-base--line-height: 1.6;
-  --text-lg: 1rem;         /* 16px — emphasized body, product titles */
-  --text-lg--line-height: 1.55;
-  --text-xl: 1.125rem;     /* 18px — card/section subtitles */
+  --text-xs--line-height: 1.6;
+  --text-sm: 0.875rem;     /* 14px — secondary body, nav items */
+  --text-sm--line-height: 1.65;
+  --text-base: 1rem;       /* 16px — default body */
+  --text-base--line-height: 1.7;
+  --text-lg: 1.125rem;     /* 18px — emphasized body, product titles */
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.25rem;      /* 20px — card/section subtitles */
   --text-xl--line-height: 1.45;
-  --text-2xl: 1.375rem;    /* 22px — section titles */
+  --text-2xl: 1.5rem;      /* 24px — section titles */
   --text-2xl--line-height: 1.35;
-  --text-3xl: 1.75rem;     /* 28px — page titles */
-  --text-3xl--line-height: 1.25;
+  --text-3xl: 1.875rem;    /* 30px — page titles */
+  --text-3xl--line-height: 1.3;
   --text-4xl: 2.25rem;     /* 36px — hero */
-  --text-4xl--line-height: 1.15;
+  --text-4xl--line-height: 1.3;
+
+  /* Responsive heading tokens — mobile-first clamps */
+  --text-h1: clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);
+  --text-h1--line-height: 1.3;
+  --text-h2: clamp(1.5rem, 1.35rem + 0.7vw, 2rem);
+  --text-h2--line-height: 1.3;
+  --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-h3--line-height: 1.3;
 }
 
 @layer base {
   body {
     font-family: var(--font-family-body);
+    font-size: var(--text-base);
+    line-height: 1.65;
     background: var(--color-background);
     color: var(--color-text-primary);
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Headings use the same IBM family in both locales */
-  h1, h2, h3, h4 {
+  html[lang="ar"] body {
+    line-height: 1.7;
+  }
+
+  /* Headings use El Messiri in both locales */
+  h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-family-heading);
+    line-height: 1.3;
+    letter-spacing: normal;
     text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    font-weight: 600;
+  }
+
+  h4 {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  /* Form controls stay readable and avoid iOS zoom-on-focus. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-family: var(--font-family-body);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    letter-spacing: normal;
   }
 
   /* Single, consistent keyboard-focus treatment across the app */
@@ -121,6 +167,15 @@ button {
 
   ::selection {
     background: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  }
+}
+
+@layer components {
+  /* Prices always use the body family, even inside a heading context. */
+  .price {
+    font-family: var(--font-family-body);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
   }
 }
 
@@ -177,10 +232,6 @@ button {
   width: 22px;
   border-radius: 999px;
   background: #fff;
-}
-
-.catch-shelf-swiper .swiper-slide {
-  height: auto;
 }
 
 /* Layout-reserving media well for art-directed CMS artwork. */
@@ -250,6 +301,46 @@ button {
   .catch-category-rail {
     grid-auto-columns: calc(
       (100% - (var(--cat-cols, 8) - 1) * 1rem) / var(--cat-cols, 8)
+    );
+    gap: 1rem;
+  }
+}
+
+/* CMS-ordered product rail: native horizontal carousel (compact 9rem cards
+   with a next-card peek on mobile, 3 on tablet, N on desktop) mirroring the
+   PDP recommended rail. */
+.catch-product-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 9rem;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.5rem;
+}
+
+.catch-product-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.catch-product-rail > * {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .catch-product-rail {
+    grid-auto-columns: calc((100% - 1.75rem) / 3);
+    gap: 0.875rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .catch-product-rail {
+    grid-auto-columns: calc(
+      (100% - (var(--shelf-cols, 5) - 1) * 1rem) / var(--shelf-cols, 5)
     );
     gap: 1rem;
   }
@@ -331,4 +422,14 @@ button {
   [data-slot="skeleton"]::before {
     animation: none;
   }
+}
+
+/*
+ * Arabic text must never receive synthetic letter-spacing. This rule is
+ * intentionally unlayered so it also neutralizes Tailwind `tracking-*`
+ * utilities (which live in the utilities cascade layer).
+ */
+html[lang="ar"] *,
+html[dir="rtl"] * {
+  letter-spacing: normal;
 }

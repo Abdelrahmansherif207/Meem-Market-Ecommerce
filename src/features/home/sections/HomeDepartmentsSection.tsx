@@ -131,7 +131,7 @@ export default async function HomeDepartmentsSection({
         action={
           <Link
             href="/categories"
-            className="text-[11px] font-bold uppercase tracking-wider text-(--home-vermilion) transition-colors hover:text-(--home-rose-deep)"
+            className="text-xs font-bold uppercase tracking-wider text-(--home-vermilion) transition-colors hover:text-(--home-rose-deep)"
           >
             {t("viewAll")} →
           </Link>
@@ -214,7 +214,7 @@ function DepartmentChip({
           </span>
         </div>
       )}
-      <span className="w-full truncate text-center text-[11px] font-medium text-(--home-ink-muted) transition-colors group-hover:text-(--home-ink)">
+      <span className="w-full truncate text-center text-xs font-medium text-(--home-ink-muted) transition-colors group-hover:text-(--home-ink)">
         {category.name}
       </span>
     </Link>
@@ -252,7 +252,7 @@ function AccentTile({
       </span>
       <span
         className={cn(
-          "w-full truncate text-center text-[11px] font-semibold transition-colors",
+          "w-full truncate text-center text-xs font-semibold transition-colors",
           kind === "deals"
             ? "text-(--home-rose-deep) group-hover:text-(--home-vermilion)"
             : "text-(--home-ink-muted) group-hover:text-(--home-ink)",

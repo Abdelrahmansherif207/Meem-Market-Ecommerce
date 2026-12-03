@@ -290,7 +290,7 @@ export function MapPicker({
         <input
           type="text"
           placeholder={t("searchPlaceholder")}
-          className="w-full rounded-xl border border-border bg-surface pl-9 pr-4 py-2.5 text-sm outline-none focus:border-primary transition-colors"
+          className="w-full rounded-xl border border-border bg-surface pl-9 pr-4 py-2.5 text-base outline-none focus:border-primary transition-colors"
           value={searchValue}
           onChange={handleSearchChange}
         />
@@ -361,44 +361,44 @@ export function MapPicker({
 
       <div className="space-y-3">
         <div className="space-y-1">
-          <label className="text-xs font-medium text-text-secondary">{t("addressTitle")}</label>
+          <label className="text-sm font-medium text-text-secondary">{t("addressTitle")}</label>
           <input
-            className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm outline-none focus:border-primary transition-colors"
+            className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-base outline-none focus:border-primary transition-colors"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder={t("addressTitlePlaceholder")}
           />
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-medium text-text-secondary">{t("city")}</label>
+          <label className="text-sm font-medium text-text-secondary">{t("city")}</label>
           <input
             readOnly
-            className="w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm text-text-primary outline-none cursor-default"
+            className="w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-base text-text-primary outline-none cursor-default"
             value={city}
           />
         </div>
         <div className="space-y-1">
-          <label className="text-xs font-medium text-text-secondary">{t("streetAddress")}</label>
+          <label className="text-sm font-medium text-text-secondary">{t("streetAddress")}</label>
           <input
             readOnly
-            className="w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm text-text-primary outline-none cursor-default"
+            className="w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-base text-text-primary outline-none cursor-default"
             value={streetAddress}
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1">
-            <label className="text-xs font-medium text-text-secondary">{t("state")}</label>
+            <label className="text-sm font-medium text-text-secondary">{t("state")}</label>
             <input
               readOnly
-              className="w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm text-text-primary outline-none cursor-default"
+              className="w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-base text-text-primary outline-none cursor-default"
               value={state}
             />
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-medium text-text-secondary">{t("zip")}</label>
+            <label className="text-sm font-medium text-text-secondary">{t("zip")}</label>
             <input
               readOnly
-              className="w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-sm text-text-primary outline-none cursor-default"
+              className="w-full rounded-xl border border-border bg-surface/60 px-3 py-2 text-base text-text-primary outline-none cursor-default"
               value={zip}
             />
           </div>

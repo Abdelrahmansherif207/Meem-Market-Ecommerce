@@ -67,7 +67,7 @@ export default function CatchMobileNavRow({
           aria-expanded={panelOpen}
           onClick={() => setPanelOpen((v) => !v)}
           className={cn(
-            "flex cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-catch-charcoal transition-colors",
+            "flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-catch-charcoal transition-colors",
             panelOpen && "text-primary",
           )}
         >

@@ -157,7 +157,7 @@ export default function ProductCard({
               "border border-white shadow-elev-1",
               "transition-all duration-200 hover:brightness-90",
               animating && "scale-110",
-              isPending && "opacity-70 cursor-not-allowed",
+              isPending && "cursor-not-allowed",
             )}
           >
             <Plus className="h-5 w-5" aria-hidden />
@@ -208,7 +208,7 @@ export default function ProductCard({
                 <Link
                   href={`/tags/${tag.slug}`}
                   className={cn(
-                    "inline-flex max-w-full items-center gap-0.5 rounded-full px-2 py-0.5 text-[10px] font-medium leading-4 transition-colors",
+                    "inline-flex max-w-full items-center gap-0.5 rounded-full px-2 py-0.5 text-2xs font-medium leading-4 transition-colors",
                     isDark
                       ? "bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
                       : "bg-surface text-text-secondary hover:bg-primary/10 hover:text-primary",

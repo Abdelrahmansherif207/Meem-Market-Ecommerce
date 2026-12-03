@@ -153,7 +153,7 @@ export default async function CatchHeroSection({
               {eyebrow ? (
                 <p
                   className={cn(
-                    "text-[11px] font-semibold uppercase tracking-[0.32em]",
+                    "text-xs font-semibold uppercase tracking-[0.32em]",
                     eyebrowClass,
                     !showMobileContent && "hidden md:block",
                   )}

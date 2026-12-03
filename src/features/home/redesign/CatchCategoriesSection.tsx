@@ -112,11 +112,11 @@ export default async function CatchCategoriesSection({
                   </span>
                 )}
               </div>
-              <span className="line-clamp-2 text-center text-[10px] font-semibold leading-tight text-catch-charcoal transition-colors group-hover:text-primary sm:text-xs">
+              <span className="line-clamp-2 text-center text-2xs font-semibold leading-tight text-catch-charcoal transition-colors group-hover:text-primary sm:text-xs">
                 {cat.name}
               </span>
               {showProductCount && typeof cat.products_count === "number" ? (
-                <span className="text-center text-[10px] text-catch-muted">
+                <span className="text-center text-2xs text-catch-muted">
                   {t("productCount", { count: cat.products_count })}
                 </span>
               ) : null}

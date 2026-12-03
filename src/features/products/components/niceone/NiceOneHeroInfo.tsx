@@ -76,7 +76,7 @@ export function NiceOneHeroInfo({ product, selectedVariant, pricesLoading = fals
 
       {/* Title + wishlist heart on the same row (justify-between) */}
       <div className="flex items-start justify-between gap-4">
-        <h1 className="min-w-0 flex-1 text-xl font-bold leading-snug text-text-primary lg:text-2xl">
+        <h1 className="min-w-0 flex-1 text-2xl font-bold leading-[1.3] text-text-primary lg:text-3xl">
           {product.name}
         </h1>
         <div className="shrink-0">
@@ -114,7 +114,7 @@ export function NiceOneHeroInfo({ product, selectedVariant, pricesLoading = fals
           <>
             <div className="text-2xl font-extrabold text-discount">
               {formatPrice(displayPrice)}
-              <span className="ms-1 text-sm font-bold">{currencySymbol}</span>
+              <span className="ms-1 text-base font-bold">{currencySymbol}</span>
             </div>
             {hasDiscount && (
               <>
@@ -132,7 +132,7 @@ export function NiceOneHeroInfo({ product, selectedVariant, pricesLoading = fals
         ) : range!.min === range!.max ? (
           <div className="text-2xl font-extrabold text-discount">
             {formatPrice(range!.min)}
-            <span className="ms-1 text-sm font-bold">{currencySymbol}</span>
+            <span className="ms-1 text-base font-bold">{currencySymbol}</span>
           </div>
         ) : (
           <div
@@ -143,12 +143,12 @@ export function NiceOneHeroInfo({ product, selectedVariant, pricesLoading = fals
             })}
           >
             {formatPrice(range!.min)} – {formatPrice(range!.max)}
-            <span className="ms-1 text-sm font-bold">{currencySymbol}</span>
+            <span className="ms-1 text-base font-bold">{currencySymbol}</span>
           </div>
         )}
       </div>
 
-      <p className="text-[11px] text-text-muted">{tPdp("vatIncluded")}</p>
+      <p className="text-xs text-text-muted">{tPdp("vatIncluded")}</p>
     </div>
   );
 }

@@ -54,7 +54,7 @@ export function Price({
 
   return (
     <span
-      className={cn("whitespace-nowrap tabular-nums", className)}
+      className={cn("price whitespace-nowrap tabular-nums", className)}
       title={title ?? (prefix ? `${prefix}${text}` : text)}
     >
       {prefix}

@@ -34,7 +34,7 @@ export default function CatchCategoryNavClient({
       className="relative border-t border-catch-border bg-catch-ivory"
       onMouseLeave={() => setActiveSlug(null)}
     >
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-2.5 text-xs font-semibold text-catch-charcoal lg:gap-6 lg:px-8">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-2.5 text-sm font-semibold text-catch-charcoal lg:gap-6 lg:px-8">
         <div className="flex min-w-0 flex-1 items-center gap-8 overflow-x-auto no-scrollbar">
           {/* Categories trigger — opens the panel for the first category */}
           <button

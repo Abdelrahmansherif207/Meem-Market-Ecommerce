@@ -71,7 +71,7 @@ export default function FlashSaleSwiper({ flashSales }: FlashSaleSwiperProps) {
                   aria-hidden
                 />
                 <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-7 lg:p-10">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-(--home-gold)">
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-(--home-gold)">
                     {flashSale.name}
                   </span>
                   <h2 className="home-display mt-1 max-w-xl text-2xl font-semibold leading-snug text-white drop-shadow-md line-clamp-2 sm:text-3xl lg:text-4xl">

@@ -33,13 +33,13 @@ export default async function AnnouncementTicker({
           <span aria-hidden className="hidden sm:inline opacity-40">
             |
           </span>
-          <span className="hidden bg-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shadow-sm sm:inline">
+          <span className="hidden bg-white px-2 py-0.5 rounded text-2xs font-bold uppercase tracking-wider shadow-sm sm:inline">
             {t("code")}
           </span>
         </div>
 
         <div className="hidden md:flex items-center gap-2.5 text-[#70343f]">
-          <span className="flex items-center gap-1 text-[11px]">
+          <span className="flex items-center gap-1 text-xs">
             <Zap className="h-3.5 w-3.5 text-[#d88b97]" aria-hidden />
             {t("delivery")}
           </span>

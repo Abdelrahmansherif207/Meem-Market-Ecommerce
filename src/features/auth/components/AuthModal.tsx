@@ -148,7 +148,7 @@ function handleOverlayClick(e: React.MouseEvent<HTMLDivElement>) {
                   placeholder={t("emailPlaceholder")}
                   defaultValue={payload.email || ""}
                   className={
-                    "w-full rounded-xl border bg-background ps-10 pe-4 py-3 text-sm text-text-primary outline-none transition placeholder:text-text-secondary/70 focus:border-primary focus:ring-2 focus:ring-primary/10 " +
+                    "w-full rounded-xl border bg-background ps-10 pe-4 py-3 text-base text-text-primary outline-none transition placeholder:text-text-secondary/70 focus:border-primary focus:ring-2 focus:ring-primary/10 " +
                     (fieldErrors.email ? "border-error" : "border-border")
                   }
                 />

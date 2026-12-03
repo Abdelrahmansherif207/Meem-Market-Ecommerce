@@ -26,7 +26,7 @@ export default function CatchPaymentStrip() {
           {PAYMENT_BADGES.map((badge) => (
             <span
               key={badge.label}
-              className={`rounded border px-2 py-1 text-[10px] font-bold ${badge.className}`}
+              className={`rounded border px-2 py-1 text-2xs font-bold ${badge.className}`}
             >
               {badge.label}
             </span>

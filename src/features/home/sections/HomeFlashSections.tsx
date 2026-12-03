@@ -78,15 +78,15 @@ export async function HomeFlashSalesSection({
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="home-display text-xl font-bold text-(--home-ink) sm:text-[1.375rem]">
+                <h2 className="home-display text-xl font-bold text-(--home-ink) sm:text-2xl">
                   {title || sale.name}
                 </h2>
-                <span className="hidden rounded-full bg-[#ffd9dd] px-2 py-0.5 text-[11px] font-bold uppercase text-[#70343f] sm:inline-block">
+                <span className="hidden rounded-full bg-[#ffd9dd] px-2 py-0.5 text-2xs font-bold uppercase text-[#70343f] sm:inline-block">
                   {te("limitedStocks")}
                 </span>
               </div>
               {sale.discription && (
-                <p className="mt-0.5 truncate text-xs text-text-secondary">
+                <p className="mt-0.5 truncate text-sm text-text-secondary">
                   {sale.discription}
                 </p>
               )}

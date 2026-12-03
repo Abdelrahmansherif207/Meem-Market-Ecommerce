@@ -33,7 +33,7 @@ async function EditorialCards() {
           className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/70 to-transparent"
         />
         <span className="relative z-10">
-          <span className="block text-[11px] font-bold uppercase tracking-wider text-[#d88b97]">
+          <span className="block text-xs font-bold uppercase tracking-wider text-[#d88b97]">
             {t("card1.eyebrow")}
           </span>
           <span className="mt-1 block home-display text-lg leading-snug text-(--home-ink) line-clamp-2">
@@ -64,7 +64,7 @@ async function EditorialCards() {
           className="absolute inset-0 bg-gradient-to-r from-(--home-primary)/95 via-(--home-primary)/75 to-transparent"
         />
         <span className="relative z-10">
-          <span className="block text-[11px] font-bold uppercase tracking-wider text-[#e0c298]">
+          <span className="block text-xs font-bold uppercase tracking-wider text-[#e0c298]">
             {t("card2.eyebrow")}
           </span>
           <span className="mt-1 block home-display text-lg leading-snug text-white line-clamp-2">

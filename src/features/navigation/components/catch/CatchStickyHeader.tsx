@@ -63,7 +63,7 @@ export default function CatchStickyHeader({
             />
           </Link>
 
-          <nav className="hidden items-center gap-1 text-[13px] font-semibold lg:flex">
+          <nav className="hidden items-center gap-1 text-sm font-semibold lg:flex">
             <Link href="/categories" className={navLinkClass(categoriesActive)}>
               <LayoutGrid className="h-4 w-4" />
               {t("categories")}
@@ -83,7 +83,7 @@ export default function CatchStickyHeader({
         </div>
 
         <div className="flex h-10 items-center justify-between gap-3 border-t border-catch-border/70 lg:hidden">
-          <nav className="flex items-center gap-1 text-[12px] font-semibold">
+          <nav className="flex items-center gap-1 text-xs font-semibold">
             <Link href="/categories" className={navLinkClass(categoriesActive)}>
               <LayoutGrid className="h-4 w-4" />
               {t("categories")}

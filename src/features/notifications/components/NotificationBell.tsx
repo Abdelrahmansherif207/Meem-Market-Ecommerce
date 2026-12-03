@@ -151,7 +151,7 @@ export function NotificationBell() {
                           <span className="mt-0.5 block truncate text-xs text-text-secondary">
                             {n.message}
                           </span>
-                          <span className="mt-1 block text-[11px] text-text-secondary/70">
+                          <span className="mt-1 block text-xs text-text-secondary/70">
                             {timeAgo(n.createdAt, locale)}
                           </span>
                         </span>

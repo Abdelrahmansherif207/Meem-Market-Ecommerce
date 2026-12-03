@@ -117,7 +117,7 @@ export function ReviewForm({ productId, existingReview, onSuccess, onCancel }: R
             onChange={(e) => setComment(e.target.value)}
             placeholder={t("reviewPlaceholder")}
             rows={3}
-            className="w-full resize-none rounded-xl border border-border bg-background px-4 py-3 text-sm text-text-primary outline-none transition placeholder:text-text-secondary/70 focus:border-primary focus:ring-2 focus:ring-primary/10"
+            className="w-full resize-none rounded-xl border border-border bg-background px-4 py-3 text-base text-text-primary outline-none transition placeholder:text-text-secondary/70 focus:border-primary focus:ring-2 focus:ring-primary/10"
           />
         </div>
 

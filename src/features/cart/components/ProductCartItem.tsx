@@ -49,7 +49,7 @@ function PriceBlock({
         />
       )}
       {hasDiscount && (
-        <span className="shrink-0 rounded bg-error-surface px-1 py-0.5 text-[10px] font-bold whitespace-nowrap text-discount">
+        <span className="shrink-0 rounded bg-error-surface px-1 py-0.5 text-2xs font-bold whitespace-nowrap text-discount">
           -{discountPercent}%
         </span>
       )}
@@ -98,17 +98,17 @@ export function ProductCartItem({
 
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <Link href={item.slug ? `/products/${item.slug}` : "#"}>
-            <h4 className="line-clamp-2 text-sm font-semibold leading-snug hover:text-primary transition-colors">
+            <h4 className="line-clamp-2 text-base font-semibold leading-[1.5] hover:text-primary transition-colors">
               {item.name}
             </h4>
           </Link>
           {item.variant_label && (
-            <p className="line-clamp-1 text-[11px] text-text-secondary">{item.variant_label}</p>
+            <p className="line-clamp-1 text-xs text-text-secondary">{item.variant_label}</p>
           )}
           {item.sku && (
-            <p className="text-[11px] text-text-secondary">SKU: {item.sku}</p>
+            <p className="text-xs text-text-secondary">SKU: {item.sku}</p>
           )}
-          <p className={cn("text-[11px]", item.in_stock ? "text-success" : "text-error")}>
+          <p className={cn("text-xs", item.in_stock ? "text-success" : "text-error")}>
             {item.in_stock ? t("inStock") : t("outOfStock")}
             {item.in_stock && item.stock_quantity != null && ` (${item.stock_quantity})`}
           </p>
@@ -147,7 +147,7 @@ export function ProductCartItem({
             >
               <Minus className="h-4 w-4" />
             </button>
-            <span className="flex h-8 w-7 sm:h-10 sm:w-8 items-center justify-center text-sm font-medium tabular-nums">
+            <span className="flex h-8 w-7 sm:h-10 sm:w-8 items-center justify-center text-base font-medium tabular-nums">
               {item.quantity}
             </span>
             <button
@@ -162,7 +162,7 @@ export function ProductCartItem({
         )}
         <Price
           amount={lineTotal}
-          className="shrink-0 text-end text-sm font-bold text-text-primary"
+          className="shrink-0 text-end text-base font-bold text-text-primary"
         />
       </div>
     </div>

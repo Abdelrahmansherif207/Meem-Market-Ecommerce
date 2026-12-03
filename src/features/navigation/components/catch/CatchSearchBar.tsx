@@ -81,9 +81,9 @@ export default function CatchSearchBar({
           onFocus={handleFocus}
           placeholder={placeholder}
           className={cn(
-            "w-full border-none bg-catch-blush text-xs text-catch-charcoal shadow-none placeholder:text-catch-muted-soft focus:bg-white focus:outline-none focus:ring-0",
+            "w-full border-none bg-catch-blush text-base text-catch-charcoal shadow-none placeholder:text-catch-muted-soft focus:bg-white focus:outline-none focus:ring-0",
             compact
-              ? "h-10 rounded-lg ps-9 pe-3"
+              ? "h-11 rounded-lg ps-9 pe-3"
               : "h-11 rounded-none ps-11 pe-4",
           )}
         />

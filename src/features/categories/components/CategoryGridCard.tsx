@@ -34,7 +34,7 @@ export default function CategoryGridCard({
       ) : (
         <div className="h-16 w-16 rounded-lg bg-border-light/60 sm:h-20 sm:w-20" />
       )}
-      <span className="text-center text-[11px] font-semibold leading-snug line-clamp-2 sm:text-xs">
+      <span className="text-center text-xs font-semibold leading-snug line-clamp-2 sm:text-xs">
         {subcategory.name}
       </span>
     </Link>

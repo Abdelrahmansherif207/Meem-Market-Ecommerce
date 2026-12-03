@@ -10,7 +10,8 @@ import type { ProductItem } from "../types";
 
 const BANNER_MEDIA_STYLE = {
   "--media-aspect": "1500 / 377",
-  "--media-aspect-mobile": "1500 / 377",
+  // Taller mobile well (~2:1); wide artwork fills it via object-cover.
+  "--media-aspect-mobile": "2 / 1",
 } as CSSProperties;
 
 /**
@@ -108,7 +109,7 @@ export default async function CatchBannerSection({
     <section className="w-full space-y-6">
       <Link
         href={`/banners/${banner.slug}`}
-        className="block w-full overflow-hidden rounded-2xl focus-visible:outline-offset-[-2px]"
+        className="block w-full overflow-hidden rounded-lg focus-visible:outline-offset-[-2px] md:rounded-2xl"
       >
         <div className="catch-media-well" style={BANNER_MEDIA_STYLE}>
           <CampaignImage
@@ -121,6 +122,7 @@ export default async function CatchBannerSection({
             mobileHeight={artHeight}
             sizes="(max-width: 1440px) 100vw, 1440px"
             fill
+            className="object-cover object-left md:object-contain md:object-center"
           />
         </div>
       </Link>

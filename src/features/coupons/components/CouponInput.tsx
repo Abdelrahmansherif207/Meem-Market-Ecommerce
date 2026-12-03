@@ -94,7 +94,7 @@ export default function CouponInput({ onApplied, isAuthenticated }: CouponInputP
           placeholder="Enter coupon code"
           disabled={isInputDisabled}
           className={cn(
-            "flex-1 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50",
+            "flex-1 rounded-lg border border-border bg-surface px-4 py-2.5 text-base text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-primary disabled:opacity-50",
             status === "error" && "border-red-400 focus:ring-red-400",
           )}
         />
@@ -102,7 +102,7 @@ export default function CouponInput({ onApplied, isAuthenticated }: CouponInputP
           type="button"
           onClick={handleApply}
           disabled={isInputDisabled || !code.trim()}
-          className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-primary-dark transition-colors disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-base font-medium text-white hover:bg-primary-dark transition-colors disabled:opacity-50"
         >
           {status === "loading" && <Loader2 className="h-4 w-4 animate-spin" />}
           Apply

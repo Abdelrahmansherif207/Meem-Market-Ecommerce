@@ -134,7 +134,7 @@ export function NiceOneBundleSection({ items, pricesLoading = false }: NiceOneBu
           <h3 className="text-sm font-bold leading-none text-text-primary">
             {t("usuallyBoughtTogether")}
           </h3>
-          <span className="mt-0.5 block text-[11px] text-text-muted">
+          <span className="mt-0.5 block text-xs text-text-muted">
             {t("recommendedProducts")}
           </span>
         </div>
@@ -288,15 +288,15 @@ function NiceOneBundleCard({
             ) : (
               <>
                 <span className="text-xs font-bold text-discount">
-                  {formatPrice(displayPrice)} <span className="text-[9px]">{currencySymbol}</span>
+                  {formatPrice(displayPrice)} <span className="text-2xs">{currencySymbol}</span>
                 </span>
                 {originalPrice > displayPrice && (
-                  <span className="text-[10px] text-text-muted line-through">
+                  <span className="text-2xs text-text-muted line-through">
                     {formatPrice(originalPrice)}
                   </span>
                 )}
                 {discountPercent != null && (
-                  <span className="rounded bg-primary-tint px-1 text-[10px] font-bold text-discount">
+                  <span className="rounded bg-primary-tint px-1 text-2xs font-bold text-discount">
                     -{discountPercent}%
                   </span>
                 )}
@@ -325,7 +325,7 @@ function NiceOneBundleCard({
           onClick={handleAdd}
           disabled={!inStock || isPending}
           aria-label={tPdp("addToBag")}
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line text-text-secondary transition hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line text-text-secondary transition hover:bg-ink hover:text-white disabled:cursor-not-allowed"
         >
           <ShoppingBag className="size-4" aria-hidden />
         </button>
