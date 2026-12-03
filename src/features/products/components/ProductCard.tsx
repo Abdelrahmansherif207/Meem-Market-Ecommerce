@@ -299,7 +299,7 @@ export default function ProductCard({
                 floatingButtonClass,
                 "cursor-pointer bg-primary text-white shadow-md hover:bg-primary-active",
                 animating && "scale-110",
-                isPending && "cursor-not-allowed opacity-70",
+                isPending && "cursor-not-allowed",
               )}
             >
               <AddToCartIcon className="h-5 w-5" />

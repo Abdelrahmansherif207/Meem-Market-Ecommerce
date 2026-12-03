@@ -325,7 +325,7 @@ function NiceOneBundleCard({
           onClick={handleAdd}
           disabled={!inStock || isPending}
           aria-label={tPdp("addToBag")}
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line text-text-secondary transition hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-line text-text-secondary transition hover:bg-ink hover:text-white disabled:cursor-not-allowed"
         >
           <ShoppingBag className="size-4" aria-hidden />
         </button>

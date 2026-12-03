@@ -157,7 +157,7 @@ export default function ProductCard({
               "border border-white shadow-elev-1",
               "transition-all duration-200 hover:brightness-90",
               animating && "scale-110",
-              isPending && "opacity-70 cursor-not-allowed",
+              isPending && "cursor-not-allowed",
             )}
           >
             <Plus className="h-5 w-5" aria-hidden />

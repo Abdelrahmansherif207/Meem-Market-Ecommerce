@@ -187,7 +187,7 @@ function NiceOneRecommendedCard({
             onClick={handleAdd}
             disabled={!inStock || isPending}
             aria-label={tPdp("addToBag")}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-text-secondary transition hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-text-secondary transition hover:bg-ink hover:text-white disabled:cursor-not-allowed"
           >
             <ShoppingBag className="size-3" />
           </button>

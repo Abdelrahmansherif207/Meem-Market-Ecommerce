@@ -162,7 +162,7 @@ export default function HomeProductCard({
               className={cn(
                 "flex h-9 w-9 items-center justify-center rounded-lg bg-[#f2f0ec] text-(--home-ink) transition-all duration-200 hover:bg-[#e9e8e6]",
                 animating && "scale-110",
-                isPending && "cursor-not-allowed opacity-60",
+                isPending && "cursor-not-allowed",
               )}
             >
               <span className="relative">

@@ -73,7 +73,6 @@ export function NiceOneBuyBox({ product, selectedVariant, pricesLoading = false 
           incrementDisabled={!stock.inStock || cartQuantity >= maxQuantity}
           disabled={isPending}
           variant="pill"
-          alwaysExpanded
           incrementLabel={t("increaseQuantity")}
           decrementLabel={t("decreaseQuantity")}
           removeLabel={t("removeItem")}
