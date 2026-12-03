@@ -1,16 +1,14 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCurrencyRefetch } from "@/features/currencies";
-import { Swiper, SwiperSlide } from "swiper/react";
-import type { Swiper as SwiperType } from "swiper/types";
-import "swiper/css";
 import { cn } from "@/shared/utils/cn";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import ProductCard from "@/features/products/components/ProductCard";
+import { RecommendedProductCard } from "@/features/products/components/RecommendedProductCard";
 import {
   getBannerSectionItemsAction,
   getFlashSaleHomeItemsAction,
@@ -36,17 +34,20 @@ interface CatchShelfIslandProps {
   showTimer?: boolean;
   timerEndAt?: string;
   /**
-   * CMS section layout: `slider` (default) uses the Swiper rail, `grid`
-   * renders every product in a wrapped grid, and `list` renders compact
+   * CMS section layout: `slider` (default) uses the native horizontal rail,
+   * `grid` renders every product in a wrapped grid, and `list` renders compact
    * horizontal cards stacked in one/two columns.
    */
   layout?: "grid" | "slider" | "list";
 }
 
 /**
- * Rawd Al-Aseel product shelf: a fluid Swiper (2 mobile / 3 tablet / 5 desktop)
+ * Rawd Al-Aseel product shelf: a native horizontal carousel (compact cards
+ * with a next-card peek on mobile / 3 on tablet / N desktop columns)
  * rendering every CMS product, with currency-driven refetches and optional
- * CMS countdown. Presentation only — all card behavior lives in ProductCard.
+ * CMS countdown. Native overflow scrolling gives mobile the same free-momentum
+ * feel as the PDP recommended rail; desktop keeps arrow navigation.
+ * Presentation only — card behavior lives in RecommendedProductCard.
  */
 export default function CatchShelfIsland({
   fetchKind,
@@ -66,8 +67,8 @@ export default function CatchShelfIsland({
   const t = useTranslations("catchHome");
   const locale_ = useLocale();
   const isRtl = locale_ === "ar";
-  const [swiper, setSwiper] = useState<SwiperType | null>(null);
-  const [isLocked, setIsLocked] = useState(true);
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const [canScroll, setCanScroll] = useState(false);
   const desktopColumns = Math.max(
     3,
     Math.min(5, Math.round(columnsCount ?? 5)),
@@ -96,6 +97,33 @@ export default function CatchShelfIsland({
   );
 
   const safeItems = Array.isArray(items) ? items : [];
+
+  // Arrows only render when the rail actually overflows.
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el || !isSlider) return;
+    const update = () => setCanScroll(el.scrollWidth > el.clientWidth + 1);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isSlider, safeItems.length, desktopColumns]);
+
+  const scrollRail = useCallback(
+    (direction: "prev" | "next") => {
+      const el = railRef.current;
+      if (!el) return;
+      const amount = el.clientWidth * 0.8;
+      const sign = direction === "next" ? 1 : -1;
+      // Native scrollLeft runs negative in RTL, so the sign flips there.
+      el.scrollBy({
+        left: (isRtl ? -sign : sign) * amount,
+        behavior: "smooth",
+      });
+    },
+    [isRtl],
+  );
+
   if (safeItems.length === 0) return null;
 
   const action =
@@ -120,43 +148,28 @@ export default function CatchShelfIsland({
 
       {isSlider ? (
         <div className="relative">
-          <Swiper
-            key={`${locale_}-${desktopColumns}`}
+          <div
+            ref={railRef}
             dir={isRtl ? "rtl" : "ltr"}
-            slidesPerView={2}
-            spaceBetween={12}
-            breakpoints={{
-              768: { slidesPerView: 3, spaceBetween: 14 },
-              1280: { slidesPerView: desktopColumns, spaceBetween: 16 },
-            }}
-            grabCursor
-            watchOverflow
-            keyboard
-            onSwiper={(s) => {
-              setSwiper(s);
-              setIsLocked(s.isLocked);
-            }}
-            onLock={() => setIsLocked(true)}
-            onUnlock={() => setIsLocked(false)}
-            className="catch-shelf-swiper w-full"
+            className="catch-product-rail no-scrollbar"
+            style={{ "--shelf-cols": desktopColumns } as CSSProperties}
           >
             {safeItems.map((product) => (
-              <SwiperSlide key={product.id} className="!h-auto">
-                <ProductCard
-                  item={product}
-                  badgeText={resolvedBadgeText || undefined}
-                  pricesLoading={isRefreshing}
-                />
-              </SwiperSlide>
+              <RecommendedProductCard
+                key={product.id}
+                item={product}
+                badgeText={resolvedBadgeText || undefined}
+                pricesLoading={isRefreshing}
+              />
             ))}
-          </Swiper>
+          </div>
 
-          {!isLocked && (
+          {canScroll && (
             <>
               <button
                 type="button"
                 aria-label={t("shelf.previous")}
-                onClick={() => swiper?.slidePrev()}
+                onClick={() => scrollRail("prev")}
                 className="absolute -start-2 top-[36%] z-20 hidden h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-catch-border-soft bg-white/95 text-catch-charcoal shadow-elev-2 transition-all hover:bg-white active:scale-95 md:flex"
               >
                 <ChevronLeft className="h-4 w-4 rtl:rotate-180" strokeWidth={2.5} />
@@ -164,7 +177,7 @@ export default function CatchShelfIsland({
               <button
                 type="button"
                 aria-label={t("shelf.next")}
-                onClick={() => swiper?.slideNext()}
+                onClick={() => scrollRail("next")}
                 className="absolute -end-2 top-[36%] z-20 hidden h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-catch-border-soft bg-white/95 text-catch-charcoal shadow-elev-2 transition-all hover:bg-white active:scale-95 md:flex"
               >
                 <ChevronRight className="h-4 w-4 rtl:rotate-180" strokeWidth={2.5} />
