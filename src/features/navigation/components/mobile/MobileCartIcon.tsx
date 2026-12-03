@@ -3,9 +3,7 @@
 import { ShoppingCart } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { Link } from "@/i18n/navigation";
-import { useAuthStore } from "@/features/auth";
-import { useGuestCartStore } from "@/features/cart/store/useGuestCartStore";
-import { useServerCartStore } from "@/features/cart/store/useServerCartStore";
+import { useCartCount } from "@/features/cart";
 
 export default function MobileCartIcon() {
   const mounted = useSyncExternalStore(
@@ -13,10 +11,7 @@ export default function MobileCartIcon() {
     () => true,
     () => false,
   );
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const guestCartCount = useGuestCartStore((s) => s.getTotalItems());
-  const serverCartCount = useServerCartStore((s) => s.totalQuantity);
-  const cartCount = isAuthenticated ? serverCartCount : guestCartCount;
+  const cartCount = useCartCount();
 
   return (
     <Link

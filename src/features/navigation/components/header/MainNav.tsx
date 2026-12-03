@@ -11,8 +11,7 @@ import { WishlistIcon } from "./WishlistIcon";
 import { NotificationBell } from "@/features/notifications";
 import { useAuthModalStore, useAuthStore, UserMenu } from "@/features/auth";
 import { useScrollState } from "@/features/navigation/hooks/useScrollState";
-import { useGuestCartStore } from "@/features/cart/store/useGuestCartStore";
-import { useServerCartStore } from "@/features/cart/store/useServerCartStore";
+import { useCartCount } from "@/features/cart";
 import { cn } from "@/shared/utils/cn";
 import { Link } from "@/i18n/navigation";
 import { LocationDisplay } from "@/features/location";
@@ -30,9 +29,7 @@ export default function MainNav({ settingsLogo, currencyEnabled = false }: { set
   const openAuthModal = useAuthModalStore((s) => s.open);
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const isScrolled = useScrollState();
-  const guestCartCount = useGuestCartStore((s) => s.getTotalItems());
-  const serverCartCount = useServerCartStore((s) => s.totalQuantity);
-  const cartCount = isAuthenticated ? serverCartCount : guestCartCount;
+  const cartCount = useCartCount();
 
   return (
     <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 md:gap-6">
