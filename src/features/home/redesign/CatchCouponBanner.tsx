@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import { Check } from "lucide-react";
+import { CampaignImage } from "@/components/ui/CampaignImage";
 import { cn } from "@/shared/utils/cn";
 import type { Coupon } from "@/features/coupons/types";
 
@@ -24,7 +24,15 @@ export default function CatchCouponBanner({
   className,
 }: CatchCouponBannerProps) {
   const [copied, setCopied] = useState(false);
-  const imageSrc = coupon.image?.desktop || coupon.image?.mobile;
+  const desktopImage = coupon.image?.desktop?.trim() || "";
+  const mobileImage = coupon.image?.mobile?.trim() || "";
+  const desktopSrc = desktopImage || mobileImage;
+  const mobileSrc = mobileImage || undefined;
+  const imageSrc = desktopSrc;
+  const sizes =
+    variant === "full"
+      ? "100vw"
+      : "(min-width: 768px) 50vw, 100vw";
 
   const handleCopy = async () => {
     if (!coupon.code) return;
@@ -55,12 +63,15 @@ export default function CatchCouponBanner({
       }
     >
       {imageSrc ? (
-        <Image
-          src={imageSrc}
+        <CampaignImage
+          desktop={desktopSrc}
+          mobile={mobileSrc}
           alt={coupon.name}
+          width={1200}
+          height={400}
+          sizes={sizes}
           fill
           className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          sizes="(max-width: 768px) 100vw, 50vw"
         />
       ) : (
         <span className="flex h-full w-full items-center justify-center px-4 text-center text-sm font-bold text-white">
