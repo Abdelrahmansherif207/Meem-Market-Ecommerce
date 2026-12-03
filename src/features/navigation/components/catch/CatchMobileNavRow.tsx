@@ -7,8 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { cn } from "@/shared/utils/cn";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useAuthModalStore, useAuthStore } from "@/features/auth";
-import { useGuestCartStore } from "@/features/cart/store/useGuestCartStore";
-import { useServerCartStore } from "@/features/cart/store/useServerCartStore";
+import { useCartCount } from "@/features/cart";
 import type { CategoryMenuItem } from "@/features/categories/types";
 import CatchCategoriesPanel from "./CatchCategoriesPanel";
 
@@ -38,9 +37,7 @@ export default function CatchMobileNavRow({
     () => true,
     () => false,
   );
-  const guestCartCount = useGuestCartStore((s) => s.getTotalItems());
-  const serverCartCount = useServerCartStore((s) => s.totalQuantity);
-  const cartCount = isAuthenticated ? serverCartCount : guestCartCount;
+  const cartCount = useCartCount();
 
   const [panelOpen, setPanelOpen] = useState(false);
   const [activeCategoryId, setActiveCategoryId] = useState<number | null>(null);

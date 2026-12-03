@@ -5,9 +5,7 @@ import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/shared/utils/cn";
-import { useAuthStore } from "@/features/auth";
-import { useGuestCartStore } from "@/features/cart/store/useGuestCartStore";
-import { useServerCartStore } from "@/features/cart/store/useServerCartStore";
+import { useCartCount } from "@/features/cart";
 
 type NavItem = {
   label: string;
@@ -45,10 +43,7 @@ export default function MobileBottomNav() {
     () => true,
     () => false,
   );
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const guestCartCount = useGuestCartStore((s) => s.getTotalItems());
-  const serverCartCount = useServerCartStore((s) => s.totalQuantity);
-  const cartCount = isAuthenticated ? serverCartCount : guestCartCount;
+  const cartCount = useCartCount();
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 w-full border-t border-catch-border bg-catch-ivory lg:hidden">

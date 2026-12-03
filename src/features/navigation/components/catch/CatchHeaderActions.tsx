@@ -7,8 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { useAuthModalStore, useAuthStore, UserMenu } from "@/features/auth";
 import { NotificationBell } from "@/features/notifications";
 import { CurrencySwitcher } from "@/features/currencies";
-import { useGuestCartStore } from "@/features/cart/store/useGuestCartStore";
-import { useServerCartStore } from "@/features/cart/store/useServerCartStore";
+import { useCartCount } from "@/features/cart";
 import { cn } from "@/shared/utils/cn";
 import CatchLocaleSwitcher from "./CatchLocaleSwitcher";
 import CatchLocationDisplay from "./CatchLocationDisplay";
@@ -38,9 +37,7 @@ export default function CatchHeaderActions({
   );
   const openAuthModal = useAuthModalStore((s) => s.open);
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const guestCartCount = useGuestCartStore((s) => s.getTotalItems());
-  const serverCartCount = useServerCartStore((s) => s.totalQuantity);
-  const cartCount = isAuthenticated ? serverCartCount : guestCartCount;
+  const cartCount = useCartCount();
 
   return (
     <div

@@ -91,7 +91,7 @@ export function RecommendedProductCard({
   }
 
   const quickAddClass =
-    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-text-secondary transition hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-50";
+    "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-white/95 text-text-secondary shadow-sm backdrop-blur-sm transition hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-50";
 
   return (
     <article
@@ -135,21 +135,70 @@ export function RecommendedProductCard({
         variant="icon"
       />
 
-      <Link href={href} className="block">
-        <span className="relative mb-2 flex aspect-[15/14] w-full items-center justify-center overflow-hidden rounded-lg bg-page-gray p-2">
-          {item.image ? (
-            <Image
-              src={item.image}
-              alt={item.title}
-              width={300}
-              height={300}
-              sizes="(max-width: 767px) 9rem, (max-width: 1279px) 30vw, 20vw"
-              className="max-h-full max-w-full object-contain"
-              loading="lazy"
-            />
-          ) : null}
-        </span>
+      <div className="relative mb-2">
+        <Link href={href} className="block" aria-label={item.title}>
+          <span className="relative flex aspect-[15/14] w-full items-center justify-center overflow-hidden rounded-lg bg-page-gray p-2">
+            {item.image ? (
+              <Image
+                src={item.image}
+                alt=""
+                width={300}
+                height={300}
+                sizes="(max-width: 767px) 9rem, (max-width: 1279px) 30vw, 20vw"
+                className="max-h-full max-w-full object-contain"
+                loading="lazy"
+              />
+            ) : null}
+          </span>
+        </Link>
 
+        {/* Cart controls sit on the image so they can never overlap the price. */}
+        <div className="absolute bottom-2 end-2 z-20">
+          {quantity > 0 ? (
+            <QuantityStepper
+              value={quantity}
+              onIncrement={() => increment()}
+              onDecrement={() => decrement()}
+              decrementAsRemove
+              disabled={isPending || !inStock}
+              size="sm"
+              variant="pill"
+              incrementLabel={tProduct("increaseQuantity")}
+              decrementLabel={tProduct("decreaseQuantity")}
+              removeLabel={tProduct("removeItem")}
+            />
+          ) : !inStock ? (
+            <button
+              type="button"
+              disabled
+              aria-label={t("outOfStock")}
+              className={quickAddClass}
+            >
+              <ShoppingBag className="size-3" />
+            </button>
+          ) : item.hasVariants ? (
+            <Link
+              href={href}
+              aria-label={tPdp("addToBag")}
+              className={quickAddClass}
+            >
+              <ShoppingBag className="size-3" />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={handleAdd}
+              disabled={isPending}
+              aria-label={tPdp("addToBag")}
+              className={quickAddClass}
+            >
+              <ShoppingBag className="size-3" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      <Link href={href} className="block">
         {rating > 0 ? (
           <span className="flex items-center gap-1 text-2xs">
             <span className="font-bold text-amber-500">{rating}</span>
@@ -165,75 +214,31 @@ export function RecommendedProductCard({
         </span>
       </Link>
 
-      <div className="mt-2 flex items-end justify-between gap-2">
-        <span className="min-w-0" dir="ltr">
-          {pricesLoading ? (
-            <Skeleton className="h-7 w-16" />
-          ) : (
-            <>
-              {safeOriginalPrice > safePrice ? (
-                <Price
-                  amount={safeOriginalPrice}
-                  currency={item.currency}
-                  className="block text-xs leading-none text-text-muted line-through"
-                />
-              ) : null}
-              <span className="flex flex-wrap items-center gap-1">
-                <Price
-                  amount={safePrice}
-                  currency={item.currency}
-                  className="text-sm font-bold text-discount"
-                />
-                {discountPercent > 0 ? (
-                  <span className="rounded bg-primary-tint px-1 text-2xs font-bold text-discount">
-                    -{discountPercent}%
-                  </span>
-                ) : null}
-              </span>
-            </>
-          )}
-        </span>
-
-        {quantity > 0 ? (
-          <QuantityStepper
-            value={quantity}
-            onIncrement={() => increment()}
-            onDecrement={() => decrement()}
-            decrementAsRemove
-            disabled={isPending || !inStock}
-            size="sm"
-            variant="pill"
-            incrementLabel={tProduct("increaseQuantity")}
-            decrementLabel={tProduct("decreaseQuantity")}
-            removeLabel={tProduct("removeItem")}
-          />
-        ) : !inStock ? (
-          <button
-            type="button"
-            disabled
-            aria-label={t("outOfStock")}
-            className={quickAddClass}
-          >
-            <ShoppingBag className="size-3" />
-          </button>
-        ) : item.hasVariants ? (
-          <Link
-            href={href}
-            aria-label={tPdp("addToBag")}
-            className={quickAddClass}
-          >
-            <ShoppingBag className="size-3" />
-          </Link>
+      <div className="mt-2 min-w-0" dir="ltr">
+        {pricesLoading ? (
+          <Skeleton className="h-7 w-16" />
         ) : (
-          <button
-            type="button"
-            onClick={handleAdd}
-            disabled={isPending}
-            aria-label={tPdp("addToBag")}
-            className={quickAddClass}
-          >
-            <ShoppingBag className="size-3" />
-          </button>
+          <>
+            {safeOriginalPrice > safePrice ? (
+              <Price
+                amount={safeOriginalPrice}
+                currency={item.currency}
+                className="block text-xs leading-none text-text-muted line-through"
+              />
+            ) : null}
+            <span className="flex flex-wrap items-center gap-1">
+              <Price
+                amount={safePrice}
+                currency={item.currency}
+                className="text-sm font-bold text-discount"
+              />
+              {discountPercent > 0 ? (
+                <span className="rounded bg-primary-tint px-1 text-2xs font-bold text-discount">
+                  -{discountPercent}%
+                </span>
+              ) : null}
+            </span>
+          </>
         )}
       </div>
     </article>
